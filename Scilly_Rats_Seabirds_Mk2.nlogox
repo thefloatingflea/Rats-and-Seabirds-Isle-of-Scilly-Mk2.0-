@@ -1,0 +1,1100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.2" snapToGrid="true">
+  <code><![CDATA[
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~ THE ISLE OF SCILLY PROTOTYPE RAT AND SEABIRD MODEL ~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~-----------------------Mk 1.0-----------------------~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~----------------- Author: Saul Mallinson--------------~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------------------------------------------S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+
+;;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~------------------- SECTION 1: SETUP -----------------~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+
+; - Setting up agent types
+
+breed[rats rat]
+breed[nests nest]
+breed[eggs egg]
+
+; - setting up globals 
+globals [
+  ;world building globals
+  currentseed
+  seed
+  num
+  ;simulation globals
+  simtime
+  year
+]
+
+patches-own [hab]
+rats-own [view viewbest speed stamina mode breedrate]
+eggs-own [hatchtime]
+nests-own [breedtime]
+
+;;S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~---------------- SECTION 2: FUNCTIONS --------------~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S~S;
+
+to setup
+  ask rats [die]
+  ask nests [die]
+  ask eggs [die]
+  set simtime 1
+  reset-ticks
+  ratsprout
+  nestsprout
+end
+
+to runsim
+  set simtime ((simtime * 365) * yearnum)
+  set year 1
+  repeat simtime[
+    ratrun
+    birdrun
+    eggrun
+    set year year + 1
+    if year = 365 [set year 1]
+    tick]
+  ask nests with [color = brown][die]
+end
+
+to build_world
+  reset-ticks
+  worldbuild
+  sethab
+end
+
+to nestsprout
+  let rocks patch-set patches with [hab = "rock"]
+  ask n-of birdcount rocks [sprout-nests 1 [set shape "circle" set color brown set size 2]]
+end
+
+to ratsprout
+  ask n-of rat_count patches with[hab = "plants"] [sprout-rats 1]
+  ask rats [set color black]
+end
+
+to sethab
+  ask patches [if pcolor = 105 [set hab "water"]]
+  ask patches [if pcolor = 45 [set hab "tidal"]]
+  ask patches [if pcolor = 5 [set hab "rock"]]
+  ask patches [if pcolor = 55 [set hab "plants"]]
+  ask patches [if pcolor = 0 [set hab "urban"]]
+end
+
+to ratrun
+  ask rats [
+    checkheading
+    checkswim
+    ratbreed
+    ratdie
+    forward speed
+    rateat]
+end
+
+to birdrun
+  ask nests[
+    if year = 275 [
+      hatch-eggs 1 [
+        set shape "circle"
+        set color white]
+    ]
+  ]
+end
+
+to eggrun
+  if year = 364[
+    ask eggs [
+      ask nests-here [set color red]
+      let rocks patch-set patches with [hab = "rock" and not any? nests-here]
+      ask n-of 1 rocks [sprout-nests 1 [set shape "circle" set color brown set size 2]]
+      die
+  ]]
+end
+
+to checkheading
+  let mypatch patch-here
+  set view patch-set patches in-radius 1 with [self != mypatch]
+  set viewbest view with [hab = "plants" or hab = "urban"]
+  ifelse random 10 > 1 and viewbest != no-patches
+  [set heading towards one-of viewbest]
+  [set heading towards one-of view]
+  set speed 1
+  if mode != "swim" 
+  and [hab] of patch-ahead 1 = "water" 
+  and random 1000 > 999 [
+    set speed 0]
+end
+
+to rateat
+  ask eggs
+  [if any? rats-here
+    [
+      ask nests-here [die]
+      die
+  ]]
+end
+
+to checkswim 
+  ifelse [hab] of patch-here = "water"
+  [
+    set mode "swim"
+    set stamina (stamina + 1)
+    if stamina > ratstam 
+    [die
+  ]]
+  [set mode "notswim"
+    set stamina 0]
+end
+
+to ratbreed
+  set breedrate breedrate + 1
+  if breedrate = 21 
+  and count rats in-radius 1 < 30 
+  and member? [hab] of patch-here ["plants" "urban"]
+  [
+    set breedrate 1
+    hatch-rats random 14 [
+      set color (color + 1)
+      set breedrate -15]]
+end
+
+to ratdie
+  if random 100 < (mortality + random (count rats in-radius 1))
+  [die]
+  ;if count rats in-radius 1 > 30 
+  ;[let cull rats in-radius 1
+  ;  ask n-of (count cull - 30) cull [die]]
+end
+
+; Extremely ugly solution to building the world like scilly so that the prototype is self contained.
+to worldbuild
+  ask patches [set pcolor 105]
+  ask (patch-set patch 168 230 patch 169 230 patch 168 229 patch 169 229 patch 167 228 patch 168 228 patch 128 218 patch 128 217 patch 129 217 patch 129 216 patch 130 216 patch 165 216 patch 165 215 patch 165 214 patch 165 213 patch 166 213 patch 165 212 patch 166 212 patch 165 211 patch 166 211 patch 164 210 patch 165 210 patch 166 210 patch 158 209 patch 159 209 patch 160 209 patch 161 209 patch 163 209 patch 164 209 patch 165 209 patch 166 209 patch 167 209 patch 168 209 patch 158 208 patch 159 208 patch 160 208 patch 161 208 patch 162 208 patch 163 208 patch 164 208 patch 165 208 patch 166 208 patch 167 208 patch 168 208 patch 159 207 patch 160 207 patch 161 207 patch 162 207 patch 163 207 patch 164 207 patch 165 207 patch 166 207 patch 167 207 patch 168 207 patch 105 206 patch 157 206 patch 158 206 patch 159 206 patch 160 206 patch 161 206 patch 162 206 patch 163 206 patch 164 206 patch 165 206 patch 166 206 patch 167 206 patch 168 206 patch 169 206 patch 105 205 patch 155 205 patch 156 205 patch 157 205 patch 158 205 patch 159 205 patch 160 205 patch 161 205 patch 162 205 patch 163 205 patch 165 205 patch 166 205 patch 167 205 patch 168 205 patch 169 205 patch 170 205 patch 101 204 patch 102 204 patch 103 204 patch 104 204 patch 105 204 patch 156 204 patch 157 204 patch 159 204 patch 160 204 patch 161 204 patch 162 204 patch 163 204 patch 165 204 patch 167 204 patch 168 204 patch 169 204 patch 170 204 patch 201 204 patch 202 204 patch 100 203 patch 101 203 patch 102 203 patch 103 203 patch 104 203 patch 105 203 patch 156 203 patch 157 203 patch 158 203 patch 159 203 patch 160 203 patch 162 203 patch 163 203 patch 167 203 patch 168 203 patch 169 203 patch 170 203 patch 171 203 patch 200 203 patch 201 203 patch 202 203 patch 99 202 patch 100 202 patch 101 202 patch 102 202 patch 103 202 patch 104 202 patch 105 202 patch 106 202 patch 157 202 patch 160 202 patch 161 202 patch 162 202 patch 163 202 patch 164 202 patch 165 202 patch 167 202 patch 168 202 patch 169 202 patch 170 202 patch 171 202 patch 172 202 patch 182 202 patch 183 202 patch 200 202 patch 201 202 patch 202 202 patch 99 201 patch 100 201 patch 101 201 patch 102 201 patch 103 201 patch 104 201 patch 105 201 patch 166 201 patch 167 201 patch 168 201 patch 169 201 patch 170 201 patch 171 201 patch 172 201 patch 173 201 patch 174 201 patch 175 201 patch 177 201 patch 180 201 patch 182 201 patch 183 201 patch 200 201 patch 201 201 patch 202 201 patch 203 201 patch 99 200 patch 100 200 patch 101 200 patch 102 200 patch 103 200 patch 104 200 patch 105 200 patch 106 200 patch 168 200 patch 169 200 patch 170 200 patch 172 200 patch 173 200 patch 174 200 patch 175 200 patch 176 200 patch 177 200 patch 178 200 patch 179 200 patch 180 200 patch 181 200 patch 182 200 patch 183 200 patch 184 200 patch 201 200 patch 202 200 patch 99 199 patch 103 199 patch 104 199 patch 105 199 patch 106 199 patch 169 199 patch 170 199 patch 171 199 patch 172 199 patch 173 199 patch 174 199 patch 175 199 patch 176 199 patch 177 199 patch 178 199 patch 179 199 patch 180 199 patch 181 199 patch 182 199 patch 183 199 patch 188 199 patch 189 199 patch 190 199 patch 191 199 patch 192 199 patch 196 199 patch 197 199 patch 198 199 patch 199 199 patch 200 199 patch 201 199 patch 202 199 patch 203 199 patch 204 199 patch 99 198 patch 100 198 patch 103 198 patch 104 198 patch 105 198 patch 106 198 patch 107 198 patch 171 198 patch 172 198 patch 173 198 patch 174 198 patch 175 198 patch 176 198 patch 177 198 patch 178 198 patch 180 198 patch 181 198 patch 182 198 patch 183 198 patch 184 198 patch 185 198 patch 186 198 patch 187 198 patch 188 198 patch 189 198 patch 190 198 patch 191 198 patch 192 198 patch 193 198 patch 194 198 patch 195 198 patch 196 198 patch 197 198 patch 198 198 patch 199 198 patch 200 198 patch 201 198 patch 202 198 patch 89 197 patch 103 197 patch 104 197 patch 105 197 patch 106 197 patch 108 197 patch 109 197 patch 110 197 patch 114 197 patch 115 197 patch 174 197 patch 175 197 patch 176 197 patch 177 197 patch 178 197 patch 180 197 patch 181 197 patch 182 197 patch 183 197 patch 184 197 patch 185 197 patch 186 197 patch 187 197 patch 188 197 patch 189 197 patch 190 197 patch 191 197 patch 192 197 patch 193 197 patch 194 197 patch 195 197 patch 196 197 patch 197 197 patch 198 197 patch 199 197 patch 200 197 patch 103 196 patch 104 196 patch 105 196 patch 106 196 patch 107 196 patch 108 196 patch 109 196 patch 110 196 patch 111 196 patch 112 196 patch 113 196 patch 114 196 patch 175 196 patch 176 196 patch 177 196 patch 181 196 patch 182 196 patch 183 196 patch 186 196 patch 187 196 patch 188 196 patch 189 196 patch 190 196 patch 192 196 patch 193 196 patch 194 196 patch 195 196 patch 196 196 patch 197 196 patch 198 196 patch 103 195 patch 104 195 patch 105 195 patch 106 195 patch 107 195 patch 108 195 patch 109 195 patch 110 195 patch 112 195 patch 113 195 patch 114 195 patch 115 195 patch 175 195 patch 177 195 patch 179 195 patch 180 195 patch 181 195 patch 182 195 patch 183 195 patch 185 195 patch 186 195 patch 188 195 patch 189 195 patch 190 195 patch 191 195 patch 192 195 patch 193 195 patch 195 195 patch 196 195 patch 92 194 patch 104 194 patch 105 194 patch 106 194 patch 107 194 patch 108 194 patch 109 194 patch 110 194 patch 111 194 patch 112 194 patch 113 194 patch 114 194 patch 115 194 patch 116 194 patch 177 194 patch 181 194 patch 184 194 patch 185 194 patch 186 194 patch 188 194 patch 189 194 patch 190 194 patch 191 194 patch 193 194 patch 195 194 patch 92 193 patch 105 193 patch 106 193 patch 107 193 patch 108 193 patch 109 193 patch 110 193 patch 111 193 patch 112 193 patch 113 193 patch 114 193 patch 115 193 patch 116 193 patch 177 193 patch 178 193 patch 179 193 patch 183 193 patch 184 193 patch 185 193 patch 186 193 patch 187 193 patch 188 193 patch 189 193 patch 190 193 patch 191 193 patch 194 193 patch 92 192 patch 105 192 patch 106 192 patch 107 192 patch 108 192 patch 109 192 patch 110 192 patch 111 192 patch 112 192 patch 113 192 patch 114 192 patch 115 192 patch 116 192 patch 117 192 patch 177 192 patch 178 192 patch 179 192 patch 180 192 patch 181 192 patch 182 192 patch 184 192 patch 185 192 patch 186 192 patch 190 192 patch 191 192 patch 195 192 patch 92 191 patch 105 191 patch 106 191 patch 107 191 patch 108 191 patch 109 191 patch 110 191 patch 111 191 patch 112 191 patch 113 191 patch 114 191 patch 115 191 patch 116 191 patch 117 191 patch 179 191 patch 180 191 patch 181 191 patch 182 191 patch 184 191 patch 92 190 patch 93 190 patch 107 190 patch 108 190 patch 109 190 patch 110 190 patch 111 190 patch 112 190 patch 113 190 patch 114 190 patch 115 190 patch 116 190 patch 117 190 patch 179 190 patch 180 190 patch 89 189 patch 90 189 patch 91 189 patch 92 189 patch 93 189 patch 107 189 patch 108 189 patch 109 189 patch 110 189 patch 111 189 patch 112 189 patch 113 189 patch 114 189 patch 115 189 patch 116 189 patch 117 189 patch 120 189 patch 180 189 patch 88 188 patch 89 188 patch 90 188 patch 91 188 patch 92 188 patch 93 188 patch 107 188 patch 108 188 patch 109 188 patch 110 188 patch 111 188 patch 112 188 patch 113 188 patch 114 188 patch 117 188 patch 118 188 patch 119 188 patch 120 188 patch 122 188 patch 123 188 patch 124 188 patch 125 188 patch 126 188 patch 127 188 patch 180 188 patch 87 187 patch 88 187 patch 89 187 patch 90 187 patch 91 187 patch 92 187 patch 93 187 patch 94 187 patch 95 187 patch 98 187 patch 107 187 patch 108 187 patch 109 187 patch 112 187 patch 113 187 patch 117 187 patch 118 187 patch 119 187 patch 120 187 patch 123 187 patch 124 187 patch 126 187 patch 180 187 patch 87 186 patch 89 186 patch 90 186 patch 91 186 patch 92 186 patch 93 186 patch 94 186 patch 95 186 patch 96 186 patch 114 186 patch 115 186 patch 116 186 patch 117 186 patch 118 186 patch 119 186 patch 120 186 patch 121 186 patch 122 186 patch 123 186 patch 124 186 patch 126 186 patch 127 186 patch 86 185 patch 87 185 patch 89 185 patch 90 185 patch 91 185 patch 92 185 patch 93 185 patch 94 185 patch 95 185 patch 96 185 patch 113 185 patch 114 185 patch 115 185 patch 116 185 patch 117 185 patch 118 185 patch 119 185 patch 120 185 patch 121 185 patch 122 185 patch 123 185 patch 124 185 patch 125 185 patch 126 185 patch 127 185 patch 129 185 patch 130 185 patch 86 184 patch 87 184 patch 90 184 patch 91 184 patch 92 184 patch 93 184 patch 94 184 patch 95 184 patch 96 184 patch 99 184 patch 113 184 patch 114 184 patch 115 184 patch 116 184 patch 117 184 patch 118 184 patch 119 184 patch 120 184 patch 121 184 patch 122 184 patch 123 184 patch 124 184 patch 125 184 patch 126 184 patch 127 184 patch 128 184 patch 129 184 patch 130 184 patch 131 184 patch 87 183 patch 88 183 patch 89 183 patch 90 183 patch 91 183 patch 92 183 patch 93 183 patch 94 183 patch 95 183 patch 96 183 patch 98 183 patch 113 183 patch 115 183 patch 116 183 patch 117 183 patch 118 183 patch 119 183 patch 120 183 patch 121 183 patch 122 183 patch 123 183 patch 124 183 patch 125 183 patch 126 183 patch 127 183 patch 128 183 patch 129 183 patch 130 183 patch 131 183 patch 88 182 patch 89 182 patch 90 182 patch 91 182 patch 92 182 patch 93 182 patch 95 182 patch 96 182 patch 97 182 patch 115 182 patch 116 182 patch 117 182 patch 118 182 patch 119 182 patch 120 182 patch 121 182 patch 122 182 patch 123 182 patch 124 182 patch 125 182 patch 126 182 patch 127 182 patch 128 182 patch 129 182 patch 130 182 patch 131 182 patch 89 181 patch 90 181 patch 91 181 patch 92 181 patch 93 181 patch 94 181 patch 97 181 patch 115 181 patch 116 181 patch 117 181 patch 118 181 patch 119 181 patch 120 181 patch 121 181 patch 122 181 patch 123 181 patch 124 181 patch 125 181 patch 127 181 patch 128 181 patch 129 181 patch 130 181 patch 131 181 patch 89 180 patch 90 180 patch 91 180 patch 92 180 patch 93 180 patch 94 180 patch 96 180 patch 116 180 patch 117 180 patch 118 180 patch 119 180 patch 120 180 patch 121 180 patch 122 180 patch 123 180 patch 124 180 patch 125 180 patch 126 180 patch 129 180 patch 130 180 patch 131 180 patch 132 180 patch 84 179 patch 88 179 patch 89 179 patch 90 179 patch 91 179 patch 95 179 patch 96 179 patch 114 179 patch 116 179 patch 117 179 patch 118 179 patch 119 179 patch 120 179 patch 121 179 patch 122 179 patch 123 179 patch 124 179 patch 125 179 patch 126 179 patch 127 179 patch 128 179 patch 129 179 patch 130 179 patch 131 179 patch 132 179 patch 84 178 patch 87 178 patch 88 178 patch 89 178 patch 90 178 patch 91 178 patch 92 178 patch 93 178 patch 97 178 patch 112 178 patch 114 178 patch 115 178 patch 116 178 patch 117 178 patch 118 178 patch 119 178 patch 120 178 patch 121 178 patch 122 178 patch 123 178 patch 124 178 patch 125 178 patch 126 178 patch 127 178 patch 128 178 patch 129 178 patch 130 178 patch 131 178 patch 132 178 patch 82 177 patch 84 177 patch 85 177 patch 87 177 patch 89 177 patch 90 177 patch 91 177 patch 92 177 patch 93 177 patch 95 177 patch 96 177 patch 110 177 patch 111 177 patch 112 177 patch 113 177 patch 118 177 patch 119 177 patch 120 177 patch 121 177 patch 122 177 patch 123 177 patch 124 177 patch 125 177 patch 126 177 patch 127 177 patch 128 177 patch 129 177 patch 130 177 patch 131 177 patch 132 177 patch 133 177 patch 83 176 patch 84 176 patch 85 176 patch 86 176 patch 87 176 patch 89 176 patch 90 176 patch 95 176 patch 111 176 patch 112 176 patch 113 176 patch 114 176 patch 120 176 patch 121 176 patch 122 176 patch 123 176 patch 124 176 patch 125 176 patch 126 176 patch 127 176 patch 128 176 patch 129 176 patch 130 176 patch 131 176 patch 132 176 patch 86 175 patch 87 175 patch 94 175 patch 95 175 patch 111 175 patch 112 175 patch 113 175 patch 114 175 patch 116 175 patch 117 175 patch 121 175 patch 122 175 patch 123 175 patch 124 175 patch 125 175 patch 126 175 patch 127 175 patch 128 175 patch 129 175 patch 130 175 patch 131 175 patch 132 175 patch 213 175 patch 91 174 patch 94 174 patch 112 174 patch 113 174 patch 114 174 patch 115 174 patch 116 174 patch 117 174 patch 118 174 patch 119 174 patch 120 174 patch 122 174 patch 123 174 patch 124 174 patch 125 174 patch 126 174 patch 127 174 patch 128 174 patch 129 174 patch 130 174 patch 131 174 patch 132 174 patch 92 173 patch 93 173 patch 112 173 patch 113 173 patch 114 173 patch 115 173 patch 116 173 patch 117 173 patch 118 173 patch 119 173 patch 120 173 patch 121 173 patch 122 173 patch 126 173 patch 127 173 patch 128 173 patch 129 173 patch 130 173 patch 131 173 patch 90 172 patch 92 172 patch 93 172 patch 114 172 patch 115 172 patch 116 172 patch 117 172 patch 118 172 patch 119 172 patch 120 172 patch 121 172 patch 122 172 patch 123 172 patch 124 172 patch 125 172 patch 128 172 patch 129 172 patch 130 172 patch 131 172 patch 92 171 patch 93 171 patch 94 171 patch 114 171 patch 115 171 patch 116 171 patch 117 171 patch 118 171 patch 119 171 patch 120 171 patch 122 171 patch 123 171 patch 124 171 patch 125 171 patch 129 171 patch 130 171 patch 91 170 patch 92 170 patch 93 170 patch 94 170 patch 97 170 patch 113 170 patch 114 170 patch 115 170 patch 116 170 patch 117 170 patch 118 170 patch 119 170 patch 120 170 patch 124 170 patch 125 170 patch 126 170 patch 127 170 patch 128 170 patch 129 170 patch 130 170 patch 90 169 patch 91 169 patch 92 169 patch 94 169 patch 95 169 patch 96 169 patch 113 169 patch 114 169 patch 115 169 patch 116 169 patch 117 169 patch 118 169 patch 119 169 patch 120 169 patch 121 169 patch 124 169 patch 125 169 patch 126 169 patch 127 169 patch 128 169 patch 129 169 patch 89 168 patch 90 168 patch 91 168 patch 92 168 patch 93 168 patch 94 168 patch 95 168 patch 96 168 patch 114 168 patch 115 168 patch 116 168 patch 117 168 patch 118 168 patch 119 168 patch 120 168 patch 121 168 patch 122 168 patch 125 168 patch 126 168 patch 127 168 patch 128 168 patch 129 168 patch 87 167 patch 89 167 patch 90 167 patch 93 167 patch 94 167 patch 95 167 patch 112 167 patch 113 167 patch 114 167 patch 115 167 patch 116 167 patch 117 167 patch 118 167 patch 119 167 patch 120 167 patch 121 167 patch 122 167 patch 124 167 patch 127 167 patch 128 167 patch 129 167 patch 89 166 patch 90 166 patch 95 166 patch 115 166 patch 116 166 patch 117 166 patch 118 166 patch 119 166 patch 120 166 patch 121 166 patch 122 166 patch 123 166 patch 128 166 patch 129 166 patch 130 166 patch 91 165 patch 92 165 patch 116 165 patch 117 165 patch 119 165 patch 120 165 patch 121 165 patch 122 165 patch 123 165 patch 127 165 patch 128 165 patch 129 165 patch 130 165 patch 92 164 patch 93 164 patch 117 164 patch 118 164 patch 119 164 patch 120 164 patch 121 164 patch 122 164 patch 123 164 patch 124 164 patch 125 164 patch 126 164 patch 127 164 patch 128 164 patch 95 163 patch 117 163 patch 118 163 patch 119 163 patch 120 163 patch 121 163 patch 122 163 patch 123 163 patch 124 163 patch 125 163 patch 126 163 patch 118 162 patch 119 162 patch 122 162 patch 123 162 patch 118 161 patch 119 161 patch 122 161 patch 118 160 patch 119 160 patch 120 160 patch 121 160 patch 204 160 patch 119 159 patch 120 159 patch 121 159 patch 204 159 patch 119 158 patch 119 157 patch 93 148 patch 93 147 patch 94 147 patch 93 146 patch 94 146 patch 161 146 patch 162 146 patch 161 145 patch 162 145 patch 163 145 patch 164 145 patch 165 145 patch 166 145 patch 167 145 patch 160 144 patch 161 144 patch 162 144 patch 163 144 patch 164 144 patch 165 144 patch 166 144 patch 167 144 patch 168 144 patch 158 143 patch 160 143 patch 161 143 patch 162 143 patch 163 143 patch 164 143 patch 165 143 patch 166 143 patch 167 143 patch 168 143 patch 150 142 patch 151 142 patch 152 142 patch 153 142 patch 154 142 patch 155 142 patch 156 142 patch 157 142 patch 158 142 patch 159 142 patch 160 142 patch 161 142 patch 162 142 patch 163 142 patch 164 142 patch 165 142 patch 166 142 patch 167 142 patch 168 142 patch 169 142 patch 170 142 patch 154 141 patch 155 141 patch 156 141 patch 157 141 patch 158 141 patch 159 141 patch 160 141 patch 161 141 patch 162 141 patch 163 141 patch 164 141 patch 165 141 patch 166 141 patch 168 141 patch 169 141 patch 170 141 patch 171 141 patch 149 140 patch 150 140 patch 151 140 patch 152 140 patch 153 140 patch 156 140 patch 157 140 patch 158 140 patch 159 140 patch 160 140 patch 161 140 patch 162 140 patch 163 140 patch 164 140 patch 166 140 patch 168 140 patch 169 140 patch 170 140 patch 171 140 patch 172 140 patch 173 140 patch 149 139 patch 150 139 patch 151 139 patch 152 139 patch 153 139 patch 154 139 patch 155 139 patch 157 139 patch 158 139 patch 159 139 patch 160 139 patch 161 139 patch 162 139 patch 163 139 patch 166 139 patch 167 139 patch 168 139 patch 169 139 patch 170 139 patch 171 139 patch 172 139 patch 173 139 patch 95 138 patch 151 138 patch 152 138 patch 153 138 patch 154 138 patch 156 138 patch 157 138 patch 158 138 patch 159 138 patch 160 138 patch 161 138 patch 162 138 patch 163 138 patch 167 138 patch 168 138 patch 169 138 patch 170 138 patch 171 138 patch 172 138 patch 173 138 patch 95 137 patch 149 137 patch 151 137 patch 152 137 patch 153 137 patch 154 137 patch 156 137 patch 157 137 patch 158 137 patch 159 137 patch 160 137 patch 161 137 patch 162 137 patch 163 137 patch 164 137 patch 166 137 patch 167 137 patch 168 137 patch 170 137 patch 171 137 patch 172 137 patch 173 137 patch 94 136 patch 95 136 patch 150 136 patch 151 136 patch 152 136 patch 153 136 patch 154 136 patch 156 136 patch 157 136 patch 158 136 patch 159 136 patch 160 136 patch 163 136 patch 164 136 patch 165 136 patch 166 136 patch 167 136 patch 168 136 patch 169 136 patch 170 136 patch 171 136 patch 172 136 patch 95 135 patch 150 135 patch 151 135 patch 152 135 patch 153 135 patch 154 135 patch 156 135 patch 157 135 patch 158 135 patch 159 135 patch 160 135 patch 161 135 patch 162 135 patch 163 135 patch 164 135 patch 165 135 patch 166 135 patch 167 135 patch 168 135 patch 169 135 patch 170 135 patch 171 135 patch 172 135 patch 173 135 patch 96 134 patch 97 134 patch 150 134 patch 151 134 patch 152 134 patch 153 134 patch 156 134 patch 157 134 patch 158 134 patch 159 134 patch 160 134 patch 161 134 patch 162 134 patch 163 134 patch 164 134 patch 165 134 patch 166 134 patch 167 134 patch 169 134 patch 170 134 patch 171 134 patch 172 134 patch 173 134 patch 174 134 patch 175 134 patch 149 133 patch 150 133 patch 151 133 patch 152 133 patch 153 133 patch 156 133 patch 157 133 patch 158 133 patch 159 133 patch 160 133 patch 161 133 patch 162 133 patch 163 133 patch 164 133 patch 165 133 patch 166 133 patch 167 133 patch 170 133 patch 171 133 patch 172 133 patch 173 133 patch 174 133 patch 175 133 patch 176 133 patch 178 133 patch 179 133 patch 180 133 patch 147 132 patch 148 132 patch 149 132 patch 150 132 patch 151 132 patch 152 132 patch 153 132 patch 156 132 patch 157 132 patch 158 132 patch 161 132 patch 162 132 patch 163 132 patch 164 132 patch 165 132 patch 166 132 patch 167 132 patch 170 132 patch 171 132 patch 172 132 patch 175 132 patch 176 132 patch 177 132 patch 178 132 patch 179 132 patch 180 132 patch 146 131 patch 147 131 patch 148 131 patch 149 131 patch 150 131 patch 151 131 patch 152 131 patch 153 131 patch 154 131 patch 156 131 patch 158 131 patch 159 131 patch 160 131 patch 161 131 patch 163 131 patch 164 131 patch 165 131 patch 166 131 patch 167 131 patch 169 131 patch 170 131 patch 171 131 patch 172 131 patch 173 131 patch 174 131 patch 175 131 patch 176 131 patch 177 131 patch 178 131 patch 179 131 patch 180 131 patch 181 131 patch 145 130 patch 146 130 patch 147 130 patch 148 130 patch 149 130 patch 150 130 patch 151 130 patch 152 130 patch 153 130 patch 154 130 patch 156 130 patch 157 130 patch 158 130 patch 159 130 patch 160 130 patch 161 130 patch 162 130 patch 163 130 patch 164 130 patch 165 130 patch 166 130 patch 167 130 patch 168 130 patch 169 130 patch 170 130 patch 171 130 patch 172 130 patch 173 130 patch 174 130 patch 176 130 patch 177 130 patch 178 130 patch 179 130 patch 180 130 patch 145 129 patch 146 129 patch 147 129 patch 148 129 patch 149 129 patch 150 129 patch 151 129 patch 152 129 patch 153 129 patch 154 129 patch 155 129 patch 156 129 patch 157 129 patch 158 129 patch 159 129 patch 160 129 patch 161 129 patch 162 129 patch 163 129 patch 164 129 patch 165 129 patch 166 129 patch 167 129 patch 168 129 patch 169 129 patch 170 129 patch 171 129 patch 172 129 patch 173 129 patch 178 129 patch 179 129 patch 180 129 patch 181 129 patch 146 128 patch 147 128 patch 148 128 patch 149 128 patch 150 128 patch 151 128 patch 152 128 patch 153 128 patch 154 128 patch 155 128 patch 156 128 patch 157 128 patch 158 128 patch 159 128 patch 160 128 patch 163 128 patch 164 128 patch 165 128 patch 166 128 patch 167 128 patch 168 128 patch 169 128 patch 170 128 patch 172 128 patch 173 128 patch 175 128 patch 176 128 patch 177 128 patch 179 128 patch 180 128 patch 181 128 patch 146 127 patch 147 127 patch 150 127 patch 151 127 patch 152 127 patch 153 127 patch 154 127 patch 155 127 patch 156 127 patch 157 127 patch 158 127 patch 159 127 patch 161 127 patch 162 127 patch 165 127 patch 166 127 patch 167 127 patch 169 127 patch 171 127 patch 175 127 patch 176 127 patch 177 127 patch 178 127 patch 179 127 patch 180 127 patch 181 127 patch 151 126 patch 152 126 patch 153 126 patch 154 126 patch 155 126 patch 156 126 patch 157 126 patch 158 126 patch 159 126 patch 160 126 patch 162 126 patch 163 126 patch 164 126 patch 165 126 patch 166 126 patch 167 126 patch 168 126 patch 169 126 patch 170 126 patch 171 126 patch 172 126 patch 173 126 patch 174 126 patch 175 126 patch 176 126 patch 177 126 patch 178 126 patch 179 126 patch 180 126 patch 181 126 patch 182 126 patch 183 126 patch 184 126 patch 185 126 patch 146 125 patch 147 125 patch 148 125 patch 149 125 patch 150 125 patch 151 125 patch 152 125 patch 153 125 patch 154 125 patch 155 125 patch 156 125 patch 157 125 patch 158 125 patch 159 125 patch 160 125 patch 162 125 patch 163 125 patch 164 125 patch 165 125 patch 166 125 patch 167 125 patch 169 125 patch 170 125 patch 171 125 patch 172 125 patch 173 125 patch 174 125 patch 175 125 patch 176 125 patch 177 125 patch 178 125 patch 179 125 patch 180 125 patch 181 125 patch 182 125 patch 183 125 patch 184 125 patch 185 125 patch 151 124 patch 152 124 patch 153 124 patch 154 124 patch 155 124 patch 156 124 patch 157 124 patch 158 124 patch 159 124 patch 160 124 patch 161 124 patch 162 124 patch 163 124 patch 164 124 patch 165 124 patch 166 124 patch 167 124 patch 170 124 patch 172 124 patch 173 124 patch 174 124 patch 175 124 patch 176 124 patch 177 124 patch 178 124 patch 179 124 patch 180 124 patch 181 124 patch 182 124 patch 183 124 patch 184 124 patch 185 124 patch 150 123 patch 151 123 patch 152 123 patch 153 123 patch 154 123 patch 155 123 patch 156 123 patch 157 123 patch 158 123 patch 160 123 patch 161 123 patch 162 123 patch 163 123 patch 164 123 patch 165 123 patch 166 123 patch 167 123 patch 168 123 patch 169 123 patch 170 123 patch 171 123 patch 172 123 patch 173 123 patch 174 123 patch 175 123 patch 176 123 patch 177 123 patch 178 123 patch 179 123 patch 180 123 patch 182 123 patch 183 123 patch 184 123 patch 185 123 patch 151 122 patch 152 122 patch 153 122 patch 154 122 patch 155 122 patch 156 122 patch 157 122 patch 158 122 patch 159 122 patch 160 122 patch 161 122 patch 162 122 patch 163 122 patch 164 122 patch 165 122 patch 167 122 patch 168 122 patch 169 122 patch 170 122 patch 171 122 patch 172 122 patch 173 122 patch 174 122 patch 175 122 patch 176 122 patch 177 122 patch 178 122 patch 180 122 patch 181 122 patch 182 122 patch 183 122 patch 184 122 patch 151 121 patch 152 121 patch 153 121 patch 154 121 patch 155 121 patch 156 121 patch 157 121 patch 158 121 patch 159 121 patch 160 121 patch 161 121 patch 162 121 patch 163 121 patch 164 121 patch 165 121 patch 166 121 patch 167 121 patch 168 121 patch 169 121 patch 170 121 patch 171 121 patch 172 121 patch 173 121 patch 174 121 patch 175 121 patch 176 121 patch 177 121 patch 178 121 patch 180 121 patch 181 121 patch 182 121 patch 183 121 patch 151 120 patch 152 120 patch 153 120 patch 154 120 patch 155 120 patch 156 120 patch 158 120 patch 159 120 patch 160 120 patch 161 120 patch 162 120 patch 163 120 patch 164 120 patch 165 120 patch 166 120 patch 168 120 patch 169 120 patch 170 120 patch 171 120 patch 172 120 patch 173 120 patch 174 120 patch 175 120 patch 176 120 patch 177 120 patch 178 120 patch 179 120 patch 181 120 patch 182 120 patch 183 120 patch 184 120 patch 185 120 patch 152 119 patch 153 119 patch 154 119 patch 155 119 patch 156 119 patch 157 119 patch 158 119 patch 159 119 patch 161 119 patch 162 119 patch 163 119 patch 164 119 patch 165 119 patch 167 119 patch 168 119 patch 169 119 patch 170 119 patch 171 119 patch 172 119 patch 173 119 patch 174 119 patch 175 119 patch 176 119 patch 177 119 patch 178 119 patch 179 119 patch 183 119 patch 184 119 patch 185 119 patch 186 119 patch 187 119 patch 154 118 patch 155 118 patch 156 118 patch 157 118 patch 158 118 patch 161 118 patch 162 118 patch 163 118 patch 164 118 patch 167 118 patch 168 118 patch 169 118 patch 170 118 patch 171 118 patch 172 118 patch 174 118 patch 175 118 patch 176 118 patch 177 118 patch 178 118 patch 179 118 patch 180 118 patch 181 118 patch 182 118 patch 183 118 patch 184 118 patch 185 118 patch 186 118 patch 187 118 patch 151 117 patch 154 117 patch 155 117 patch 156 117 patch 157 117 patch 158 117 patch 160 117 patch 161 117 patch 162 117 patch 163 117 patch 165 117 patch 166 117 patch 167 117 patch 168 117 patch 169 117 patch 170 117 patch 171 117 patch 172 117 patch 173 117 patch 174 117 patch 175 117 patch 176 117 patch 177 117 patch 178 117 patch 179 117 patch 180 117 patch 181 117 patch 182 117 patch 183 117 patch 184 117 patch 185 117 patch 187 117 patch 151 116 patch 152 116 patch 153 116 patch 154 116 patch 155 116 patch 156 116 patch 158 116 patch 160 116 patch 161 116 patch 163 116 patch 164 116 patch 165 116 patch 166 116 patch 167 116 patch 168 116 patch 169 116 patch 170 116 patch 171 116 patch 172 116 patch 174 116 patch 175 116 patch 179 116 patch 180 116 patch 181 116 patch 182 116 patch 183 116 patch 184 116 patch 153 115 patch 154 115 patch 155 115 patch 157 115 patch 158 115 patch 159 115 patch 160 115 patch 161 115 patch 163 115 patch 164 115 patch 165 115 patch 166 115 patch 167 115 patch 169 115 patch 170 115 patch 171 115 patch 172 115 patch 173 115 patch 174 115 patch 175 115 patch 176 115 patch 177 115 patch 178 115 patch 179 115 patch 181 115 patch 182 115 patch 183 115 patch 153 114 patch 154 114 patch 156 114 patch 158 114 patch 159 114 patch 160 114 patch 161 114 patch 162 114 patch 163 114 patch 164 114 patch 165 114 patch 166 114 patch 169 114 patch 170 114 patch 171 114 patch 172 114 patch 173 114 patch 174 114 patch 175 114 patch 176 114 patch 177 114 patch 180 114 patch 181 114 patch 182 114 patch 183 114 patch 152 113 patch 154 113 patch 155 113 patch 156 113 patch 157 113 patch 158 113 patch 159 113 patch 160 113 patch 161 113 patch 162 113 patch 163 113 patch 164 113 patch 165 113 patch 166 113 patch 170 113 patch 171 113 patch 172 113 patch 173 113 patch 174 113 patch 176 113 patch 177 113 patch 178 113 patch 179 113 patch 180 113 patch 181 113 patch 182 113 patch 183 113 patch 184 113 patch 151 112 patch 152 112 patch 153 112 patch 154 112 patch 155 112 patch 156 112 patch 157 112 patch 158 112 patch 159 112 patch 160 112 patch 161 112 patch 162 112 patch 163 112 patch 164 112 patch 165 112 patch 166 112 patch 170 112 patch 171 112 patch 172 112 patch 173 112 patch 174 112 patch 177 112 patch 178 112 patch 179 112 patch 180 112 patch 181 112 patch 182 112 patch 183 112 patch 184 112 patch 151 111 patch 152 111 patch 153 111 patch 155 111 patch 156 111 patch 157 111 patch 158 111 patch 159 111 patch 160 111 patch 162 111 patch 163 111 patch 164 111 patch 165 111 patch 166 111 patch 167 111 patch 168 111 patch 170 111 patch 171 111 patch 172 111 patch 173 111 patch 174 111 patch 175 111 patch 176 111 patch 177 111 patch 180 111 patch 181 111 patch 182 111 patch 183 111 patch 152 110 patch 153 110 patch 155 110 patch 156 110 patch 157 110 patch 158 110 patch 159 110 patch 160 110 patch 161 110 patch 162 110 patch 163 110 patch 164 110 patch 165 110 patch 166 110 patch 167 110 patch 168 110 patch 169 110 patch 170 110 patch 171 110 patch 172 110 patch 173 110 patch 174 110 patch 175 110 patch 181 110 patch 182 110 patch 183 110 patch 146 109 patch 154 109 patch 155 109 patch 156 109 patch 157 109 patch 158 109 patch 159 109 patch 160 109 patch 161 109 patch 162 109 patch 163 109 patch 164 109 patch 165 109 patch 166 109 patch 167 109 patch 168 109 patch 169 109 patch 171 109 patch 172 109 patch 173 109 patch 174 109 patch 175 109 patch 181 109 patch 133 108 patch 152 108 patch 153 108 patch 154 108 patch 155 108 patch 156 108 patch 157 108 patch 158 108 patch 159 108 patch 160 108 patch 163 108 patch 164 108 patch 165 108 patch 166 108 patch 167 108 patch 169 108 patch 170 108 patch 172 108 patch 173 108 patch 174 108 patch 175 108 patch 176 108 patch 152 107 patch 153 107 patch 154 107 patch 155 107 patch 156 107 patch 157 107 patch 158 107 patch 159 107 patch 160 107 patch 163 107 patch 165 107 patch 166 107 patch 167 107 patch 168 107 patch 170 107 patch 171 107 patch 172 107 patch 173 107 patch 174 107 patch 175 107 patch 176 107 patch 132 106 patch 133 106 patch 135 106 patch 147 106 patch 148 106 patch 152 106 patch 153 106 patch 154 106 patch 155 106 patch 156 106 patch 157 106 patch 158 106 patch 159 106 patch 160 106 patch 163 106 patch 164 106 patch 165 106 patch 166 106 patch 167 106 patch 168 106 patch 170 106 patch 171 106 patch 172 106 patch 173 106 patch 174 106 patch 175 106 patch 176 106 patch 132 105 patch 134 105 patch 135 105 patch 152 105 patch 153 105 patch 154 105 patch 155 105 patch 156 105 patch 157 105 patch 158 105 patch 159 105 patch 160 105 patch 161 105 patch 162 105 patch 163 105 patch 164 105 patch 165 105 patch 168 105 patch 169 105 patch 170 105 patch 171 105 patch 172 105 patch 173 105 patch 174 105 patch 175 105 patch 176 105 patch 177 105 patch 131 104 patch 132 104 patch 133 104 patch 134 104 patch 135 104 patch 152 104 patch 153 104 patch 154 104 patch 155 104 patch 156 104 patch 157 104 patch 158 104 patch 159 104 patch 162 104 patch 163 104 patch 164 104 patch 165 104 patch 168 104 patch 169 104 patch 170 104 patch 171 104 patch 172 104 patch 173 104 patch 174 104 patch 175 104 patch 176 104 patch 177 104 patch 131 103 patch 132 103 patch 133 103 patch 134 103 patch 135 103 patch 151 103 patch 152 103 patch 154 103 patch 155 103 patch 156 103 patch 157 103 patch 159 103 patch 162 103 patch 163 103 patch 164 103 patch 165 103 patch 167 103 patch 168 103 patch 169 103 patch 170 103 patch 172 103 patch 173 103 patch 174 103 patch 175 103 patch 176 103 patch 177 103 patch 178 103 patch 129 102 patch 130 102 patch 131 102 patch 132 102 patch 133 102 patch 134 102 patch 135 102 patch 145 102 patch 146 102 patch 147 102 patch 151 102 patch 152 102 patch 154 102 patch 155 102 patch 156 102 patch 157 102 patch 163 102 patch 164 102 patch 165 102 patch 166 102 patch 167 102 patch 168 102 patch 169 102 patch 170 102 patch 172 102 patch 173 102 patch 174 102 patch 175 102 patch 176 102 patch 177 102 patch 178 102 patch 129 101 patch 130 101 patch 133 101 patch 134 101 patch 135 101 patch 136 101 patch 137 101 patch 148 101 patch 149 101 patch 151 101 patch 154 101 patch 157 101 patch 162 101 patch 163 101 patch 164 101 patch 165 101 patch 166 101 patch 167 101 patch 168 101 patch 169 101 patch 170 101 patch 171 101 patch 172 101 patch 173 101 patch 174 101 patch 129 100 patch 130 100 patch 131 100 patch 132 100 patch 134 100 patch 135 100 patch 136 100 patch 137 100 patch 148 100 patch 152 100 patch 161 100 patch 162 100 patch 163 100 patch 168 100 patch 169 100 patch 170 100 patch 171 100 patch 172 100 patch 173 100 patch 174 100 patch 128 99 patch 130 99 patch 131 99 patch 133 99 patch 134 99 patch 135 99 patch 136 99 patch 137 99 patch 148 99 patch 151 99 patch 152 99 patch 155 99 patch 161 99 patch 171 99 patch 172 99 patch 173 99 patch 175 99 patch 130 98 patch 131 98 patch 134 98 patch 135 98 patch 148 98 patch 150 98 patch 151 98 patch 152 98 patch 153 98 patch 154 98 patch 161 98 patch 173 98 patch 130 97 patch 132 97 patch 133 97 patch 134 97 patch 135 97 patch 136 97 patch 148 97 patch 149 97 patch 150 97 patch 151 97 patch 152 97 patch 153 97 patch 132 96 patch 133 96 patch 134 96 patch 135 96 patch 136 96 patch 149 96 patch 150 96 patch 151 96 patch 152 96 patch 153 96 patch 154 96 patch 149 95 patch 150 95 patch 151 95 patch 152 95 patch 153 95 patch 154 95 patch 156 95 patch 157 95 patch 149 94 patch 150 94 patch 152 94 patch 153 94 patch 154 94 patch 152 93 patch 153 93 patch 154 93 patch 155 93 patch 152 92 patch 153 92 patch 154 92 patch 152 91 patch 153 91 patch 154 91 patch 153 90 patch 154 90 patch 155 90 patch 154 89 patch 155 89 patch 154 88 patch 155 88 patch 157 88 patch 158 88 patch 153 87 patch 154 87 patch 155 87 patch 156 87 patch 157 87 patch 154 86 patch 155 86 patch 68 74 patch 69 74 patch 68 73 patch 69 73 patch 70 73 patch 69 72 patch 70 72 patch 99 71 patch 100 71 patch 117 71 patch 67 70 patch 68 70 patch 73 70 patch 100 70 patch 101 70 patch 117 70 patch 66 69 patch 67 69 patch 68 69 patch 100 69 patch 101 69 patch 107 69 patch 117 69 patch 118 69 patch 68 68 patch 100 68 patch 101 68 patch 107 68 patch 118 68 patch 119 68 patch 99 67 patch 100 67 patch 101 67 patch 102 67 patch 107 67 patch 108 67 patch 111 67 patch 116 67 patch 117 67 patch 118 67 patch 119 67 patch 122 67 patch 124 67 patch 75 66 patch 99 66 patch 104 66 patch 105 66 patch 106 66 patch 107 66 patch 108 66 patch 109 66 patch 110 66 patch 111 66 patch 117 66 patch 119 66 patch 120 66 patch 122 66 patch 75 65 patch 100 65 patch 101 65 patch 102 65 patch 104 65 patch 105 65 patch 106 65 patch 107 65 patch 108 65 patch 112 65 patch 118 65 patch 119 65 patch 120 65 patch 121 65 patch 75 64 patch 76 64 patch 100 64 patch 101 64 patch 102 64 patch 103 64 patch 106 64 patch 111 64 patch 120 64 patch 76 63 patch 77 63 patch 101 63 patch 102 63 patch 109 63 patch 110 63 patch 111 63 patch 120 63 patch 121 63 patch 122 63 patch 97 62 patch 98 62 patch 99 62 patch 100 62 patch 101 62 patch 102 62 patch 104 62 patch 108 62 patch 109 62 patch 111 62 patch 120 62 patch 121 62 patch 122 62 patch 97 61 patch 100 61 patch 104 61 patch 107 61 patch 108 61 patch 109 61 patch 121 61 patch 122 61 patch 101 60 patch 103 60 patch 104 60 patch 107 60 patch 108 60 patch 109 60 patch 110 60 patch 121 60 patch 122 60 patch 123 60 patch 95 59 patch 97 59 patch 98 59 patch 99 59 patch 100 59 patch 101 59 patch 102 59 patch 103 59 patch 104 59 patch 105 59 patch 106 59 patch 107 59 patch 108 59 patch 109 59 patch 110 59 patch 111 59 patch 112 59 patch 121 59 patch 122 59 patch 123 59 patch 95 58 patch 96 58 patch 97 58 patch 98 58 patch 99 58 patch 104 58 patch 105 58 patch 109 58 patch 110 58 patch 111 58 patch 122 58 patch 123 58 patch 95 57 patch 97 57 patch 98 57 patch 99 57 patch 100 57 patch 105 57 patch 106 57 patch 107 57 patch 108 57 patch 109 57 patch 110 57 patch 111 57 patch 95 56 patch 105 56 patch 106 56 patch 107 56 patch 108 56 patch 109 56 patch 110 56 patch 111 56 patch 112 56 patch 95 55 patch 104 55 patch 105 55 patch 106 55 patch 107 55 patch 108 55 patch 109 55 patch 110 55 patch 111 55 patch 112 55 patch 106 54 patch 108 54 patch 109 54 patch 110 54 patch 111 54 patch 112 54 patch 108 53 patch 109 53 patch 110 53 patch 111 53 patch 112 53 patch 108 52 patch 109 52 patch 114 52 patch 108 51 patch 108 50 patch 109 50 patch 109 49 patch 107 47 patch 108 47 patch 109 47 patch 110 47 patch 111 47) [set pcolor 55]
+  ask (patch-set patch 165 231 patch 166 231 patch 168 231 patch 169 231 patch 165 230 patch 166 230 patch 170 230 patch 171 230 patch 131 229 patch 132 229 patch 133 229 patch 165 229 patch 166 229 patch 167 229 patch 170 229 patch 171 229 patch 131 228 patch 132 228 patch 133 228 patch 165 228 patch 166 228 patch 169 228 patch 170 228 patch 171 228 patch 131 227 patch 132 227 patch 133 227 patch 157 227 patch 165 227 patch 166 227 patch 167 227 patch 168 227 patch 169 227 patch 170 227 patch 132 226 patch 157 226 patch 158 226 patch 166 226 patch 167 226 patch 171 226 patch 173 226 patch 157 225 patch 158 225 patch 159 225 patch 171 225 patch 172 225 patch 159 224 patch 171 224 patch 172 224 patch 173 224 patch 170 223 patch 171 223 patch 172 223 patch 173 223 patch 117 222 patch 171 222 patch 172 222 patch 171 221 patch 162 220 patch 125 219 patch 126 219 patch 127 219 patch 128 219 patch 129 219 patch 130 219 patch 159 219 patch 160 219 patch 162 219 patch 163 219 patch 164 219 patch 165 219 patch 125 218 patch 126 218 patch 127 218 patch 129 218 patch 130 218 patch 131 218 patch 162 218 patch 163 218 patch 164 218 patch 165 218 patch 166 218 patch 167 218 patch 125 217 patch 126 217 patch 127 217 patch 130 217 patch 131 217 patch 132 217 patch 162 217 patch 163 217 patch 164 217 patch 165 217 patch 166 217 patch 167 217 patch 168 217 patch 123 216 patch 124 216 patch 125 216 patch 126 216 patch 127 216 patch 128 216 patch 131 216 patch 132 216 patch 133 216 patch 161 216 patch 162 216 patch 163 216 patch 164 216 patch 166 216 patch 167 216 patch 168 216 patch 124 215 patch 125 215 patch 126 215 patch 127 215 patch 128 215 patch 129 215 patch 130 215 patch 131 215 patch 132 215 patch 147 215 patch 161 215 patch 162 215 patch 163 215 patch 164 215 patch 166 215 patch 168 215 patch 169 215 patch 124 214 patch 125 214 patch 126 214 patch 127 214 patch 128 214 patch 129 214 patch 130 214 patch 131 214 patch 147 214 patch 160 214 patch 161 214 patch 162 214 patch 163 214 patch 164 214 patch 166 214 patch 167 214 patch 168 214 patch 124 213 patch 125 213 patch 126 213 patch 127 213 patch 128 213 patch 129 213 patch 146 213 patch 163 213 patch 164 213 patch 167 213 patch 168 213 patch 124 212 patch 125 212 patch 126 212 patch 127 212 patch 128 212 patch 146 212 patch 163 212 patch 164 212 patch 167 212 patch 168 212 patch 127 211 patch 140 211 patch 163 211 patch 164 211 patch 167 211 patch 168 211 patch 169 211 patch 140 210 patch 141 210 patch 142 210 patch 143 210 patch 145 210 patch 147 210 patch 156 210 patch 157 210 patch 162 210 patch 163 210 patch 167 210 patch 168 210 patch 169 210 patch 137 209 patch 142 209 patch 143 209 patch 144 209 patch 145 209 patch 146 209 patch 147 209 patch 156 209 patch 157 209 patch 162 209 patch 169 209 patch 170 209 patch 137 208 patch 138 208 patch 139 208 patch 140 208 patch 141 208 patch 142 208 patch 143 208 patch 144 208 patch 145 208 patch 146 208 patch 147 208 patch 156 208 patch 157 208 patch 169 208 patch 170 208 patch 105 207 patch 123 207 patch 137 207 patch 138 207 patch 143 207 patch 144 207 patch 145 207 patch 146 207 patch 156 207 patch 157 207 patch 158 207 patch 169 207 patch 170 207 patch 192 207 patch 103 206 patch 104 206 patch 106 206 patch 107 206 patch 122 206 patch 143 206 patch 146 206 patch 148 206 patch 149 206 patch 170 206 patch 171 206 patch 86 205 patch 87 205 patch 98 205 patch 99 205 patch 100 205 patch 101 205 patch 102 205 patch 103 205 patch 104 205 patch 106 205 patch 107 205 patch 119 205 patch 120 205 patch 121 205 patch 122 205 patch 137 205 patch 138 205 patch 139 205 patch 143 205 patch 147 205 patch 148 205 patch 149 205 patch 154 205 patch 171 205 patch 203 205 patch 204 205 patch 86 204 patch 87 204 patch 99 204 patch 100 204 patch 106 204 patch 107 204 patch 108 204 patch 109 204 patch 119 204 patch 120 204 patch 121 204 patch 122 204 patch 137 204 patch 138 204 patch 139 204 patch 147 204 patch 148 204 patch 154 204 patch 171 204 patch 172 204 patch 200 204 patch 203 204 patch 204 204 patch 86 203 patch 87 203 patch 98 203 patch 99 203 patch 106 203 patch 107 203 patch 108 203 patch 119 203 patch 120 203 patch 121 203 patch 122 203 patch 123 203 patch 147 203 patch 148 203 patch 149 203 patch 154 203 patch 161 203 patch 172 203 patch 173 203 patch 192 203 patch 193 203 patch 198 203 patch 199 203 patch 203 203 patch 204 203 patch 86 202 patch 96 202 patch 97 202 patch 98 202 patch 107 202 patch 108 202 patch 122 202 patch 137 202 patch 138 202 patch 146 202 patch 147 202 patch 148 202 patch 149 202 patch 154 202 patch 158 202 patch 159 202 patch 173 202 patch 174 202 patch 175 202 patch 176 202 patch 181 202 patch 184 202 patch 191 202 patch 192 202 patch 193 202 patch 198 202 patch 199 202 patch 203 202 patch 204 202 patch 205 202 patch 83 201 patch 84 201 patch 85 201 patch 97 201 patch 98 201 patch 106 201 patch 107 201 patch 108 201 patch 148 201 patch 149 201 patch 155 201 patch 156 201 patch 157 201 patch 158 201 patch 159 201 patch 160 201 patch 161 201 patch 162 201 patch 163 201 patch 176 201 patch 178 201 patch 179 201 patch 181 201 patch 184 201 patch 185 201 patch 191 201 patch 192 201 patch 193 201 patch 199 201 patch 204 201 patch 205 201 patch 82 200 patch 83 200 patch 84 200 patch 98 200 patch 107 200 patch 116 200 patch 130 200 patch 149 200 patch 165 200 patch 166 200 patch 167 200 patch 192 200 patch 193 200 patch 194 200 patch 195 200 patch 198 200 patch 199 200 patch 200 200 patch 203 200 patch 204 200 patch 205 200 patch 86 199 patch 87 199 patch 98 199 patch 100 199 patch 101 199 patch 102 199 patch 107 199 patch 108 199 patch 116 199 patch 167 199 patch 168 199 patch 184 199 patch 185 199 patch 186 199 patch 187 199 patch 193 199 patch 194 199 patch 195 199 patch 205 199 patch 206 199 patch 86 198 patch 87 198 patch 88 198 patch 97 198 patch 98 198 patch 101 198 patch 102 198 patch 108 198 patch 109 198 patch 110 198 patch 114 198 patch 115 198 patch 116 198 patch 117 198 patch 118 198 patch 167 198 patch 168 198 patch 169 198 patch 170 198 patch 203 198 patch 204 198 patch 205 198 patch 206 198 patch 88 197 patch 90 197 patch 91 197 patch 98 197 patch 99 197 patch 100 197 patch 101 197 patch 102 197 patch 107 197 patch 116 197 patch 168 197 patch 170 197 patch 171 197 patch 172 197 patch 173 197 patch 201 197 patch 202 197 patch 203 197 patch 204 197 patch 89 196 patch 90 196 patch 91 196 patch 100 196 patch 101 196 patch 102 196 patch 115 196 patch 173 196 patch 174 196 patch 191 196 patch 199 196 patch 200 196 patch 201 196 patch 202 196 patch 203 196 patch 92 195 patch 93 195 patch 101 195 patch 102 195 patch 111 195 patch 119 195 patch 174 195 patch 176 195 patch 187 195 patch 194 195 patch 197 195 patch 198 195 patch 199 195 patch 200 195 patch 201 195 patch 202 195 patch 203 195 patch 90 194 patch 91 194 patch 93 194 patch 102 194 patch 103 194 patch 174 194 patch 175 194 patch 176 194 patch 187 194 patch 192 194 patch 194 194 patch 196 194 patch 197 194 patch 198 194 patch 200 194 patch 201 194 patch 202 194 patch 90 193 patch 91 193 patch 93 193 patch 102 193 patch 103 193 patch 104 193 patch 175 193 patch 192 193 patch 193 193 patch 195 193 patch 196 193 patch 197 193 patch 198 193 patch 90 192 patch 91 192 patch 93 192 patch 95 192 patch 103 192 patch 104 192 patch 175 192 patch 176 192 patch 183 192 patch 189 192 patch 192 192 patch 193 192 patch 194 192 patch 196 192 patch 197 192 patch 198 192 patch 90 191 patch 91 191 patch 93 191 patch 94 191 patch 95 191 patch 103 191 patch 104 191 patch 176 191 patch 177 191 patch 178 191 patch 183 191 patch 185 191 patch 186 191 patch 187 191 patch 188 191 patch 191 191 patch 192 191 patch 193 191 patch 194 191 patch 195 191 patch 196 191 patch 197 191 patch 198 191 patch 89 190 patch 94 190 patch 95 190 patch 96 190 patch 103 190 patch 104 190 patch 105 190 patch 106 190 patch 125 190 patch 126 190 patch 176 190 patch 177 190 patch 178 190 patch 183 190 patch 194 190 patch 195 190 patch 196 190 patch 86 189 patch 87 189 patch 88 189 patch 94 189 patch 95 189 patch 96 189 patch 104 189 patch 105 189 patch 106 189 patch 121 189 patch 122 189 patch 123 189 patch 125 189 patch 126 189 patch 176 189 patch 177 189 patch 178 189 patch 179 189 patch 181 189 patch 194 189 patch 195 189 patch 196 189 patch 84 188 patch 94 188 patch 95 188 patch 96 188 patch 104 188 patch 105 188 patch 106 188 patch 121 188 patch 179 188 patch 181 188 patch 182 188 patch 61 187 patch 62 187 patch 84 187 patch 86 187 patch 127 187 patch 178 187 patch 179 187 patch 181 187 patch 182 187 patch 62 186 patch 85 186 patch 86 186 patch 88 186 patch 97 186 patch 128 186 patch 178 186 patch 179 186 patch 180 186 patch 181 186 patch 182 186 patch 61 185 patch 88 185 patch 97 185 patch 99 185 patch 128 185 patch 131 185 patch 179 185 patch 180 185 patch 181 185 patch 182 185 patch 84 184 patch 85 184 patch 88 184 patch 89 184 patch 97 184 patch 83 183 patch 84 183 patch 97 183 patch 99 183 patch 114 183 patch 208 183 patch 73 182 patch 74 182 patch 75 182 patch 83 182 patch 84 182 patch 113 182 patch 114 182 patch 206 182 patch 208 182 patch 73 181 patch 74 181 patch 75 181 patch 88 181 patch 73 180 patch 74 180 patch 75 180 patch 88 180 patch 97 180 patch 207 180 patch 208 180 patch 209 180 patch 75 179 patch 81 179 patch 82 179 patch 87 179 patch 133 179 patch 134 179 patch 207 179 patch 210 179 patch 211 179 patch 74 178 patch 80 178 patch 81 178 patch 82 178 patch 83 178 patch 95 178 patch 133 178 patch 134 178 patch 207 178 patch 208 178 patch 209 178 patch 210 178 patch 211 178 patch 212 178 patch 75 177 patch 80 177 patch 81 177 patch 83 177 patch 209 177 patch 210 177 patch 211 177 patch 212 177 patch 213 177 patch 79 176 patch 80 176 patch 81 176 patch 82 176 patch 211 176 patch 212 176 patch 213 176 patch 79 175 patch 80 175 patch 81 175 patch 82 175 patch 215 175 patch 216 175 patch 88 174 patch 89 174 patch 111 174 patch 163 174 patch 212 174 patch 213 174 patch 214 174 patch 215 174 patch 216 174 patch 217 174 patch 86 173 patch 90 173 patch 132 173 patch 196 173 patch 197 173 patch 212 173 patch 213 173 patch 214 173 patch 215 173 patch 216 173 patch 217 173 patch 218 173 patch 226 173 patch 227 173 patch 112 172 patch 113 172 patch 196 172 patch 197 172 patch 198 172 patch 199 172 patch 213 172 patch 214 172 patch 215 172 patch 216 172 patch 217 172 patch 222 172 patch 223 172 patch 224 172 patch 91 171 patch 113 171 patch 131 171 patch 197 171 patch 198 171 patch 199 171 patch 215 171 patch 216 171 patch 217 171 patch 222 171 patch 223 171 patch 224 171 patch 90 170 patch 112 170 patch 131 170 patch 132 170 patch 198 170 patch 199 170 patch 216 170 patch 86 169 patch 87 169 patch 93 169 patch 97 169 patch 98 169 patch 111 169 patch 112 169 patch 130 169 patch 85 168 patch 86 168 patch 87 168 patch 97 168 patch 98 168 patch 111 168 patch 112 168 patch 113 168 patch 130 168 patch 131 168 patch 46 167 patch 84 167 patch 85 167 patch 86 167 patch 88 167 patch 91 167 patch 92 167 patch 96 167 patch 97 167 patch 98 167 patch 130 167 patch 131 167 patch 201 167 patch 202 167 patch 203 167 patch 204 167 patch 45 166 patch 83 166 patch 84 166 patch 85 166 patch 86 166 patch 87 166 patch 88 166 patch 91 166 patch 92 166 patch 93 166 patch 94 166 patch 96 166 patch 97 166 patch 114 166 patch 131 166 patch 200 166 patch 202 166 patch 203 166 patch 204 166 patch 211 166 patch 212 166 patch 89 165 patch 90 165 patch 93 165 patch 94 165 patch 95 165 patch 96 165 patch 97 165 patch 131 165 patch 188 165 patch 189 165 patch 200 165 patch 94 164 patch 95 164 patch 96 164 patch 116 164 patch 131 164 patch 132 164 patch 187 164 patch 188 164 patch 189 164 patch 200 164 patch 226 164 patch 86 163 patch 94 163 patch 96 163 patch 116 163 patch 127 163 patch 128 163 patch 129 163 patch 130 163 patch 132 163 patch 133 163 patch 200 163 patch 201 163 patch 88 162 patch 117 162 patch 124 162 patch 125 162 patch 202 162 patch 203 162 patch 205 162 patch 53 161 patch 117 161 patch 123 161 patch 124 161 patch 125 161 patch 190 161 patch 191 161 patch 192 161 patch 203 161 patch 204 161 patch 205 161 patch 53 160 patch 117 160 patch 122 160 patch 123 160 patch 124 160 patch 203 160 patch 205 160 patch 206 160 patch 60 159 patch 61 159 patch 122 159 patch 124 159 patch 203 159 patch 205 159 patch 60 158 patch 61 158 patch 120 158 patch 121 158 patch 204 158 patch 205 158 patch 120 157 patch 121 157 patch 119 156 patch 120 156 patch 121 156 patch 119 155 patch 120 155 patch 121 155 patch 101 153 patch 116 153 patch 100 152 patch 101 152 patch 119 152 patch 93 150 patch 94 150 patch 92 149 patch 93 149 patch 94 149 patch 95 149 patch 96 149 patch 92 148 patch 94 148 patch 95 148 patch 96 148 patch 97 148 patch 91 147 patch 92 147 patch 95 147 patch 96 147 patch 160 147 patch 162 147 patch 163 147 patch 91 146 patch 92 146 patch 95 146 patch 96 146 patch 163 146 patch 170 146 patch 171 146 patch 91 145 patch 92 145 patch 93 145 patch 94 145 patch 95 145 patch 91 144 patch 92 144 patch 93 144 patch 94 144 patch 95 144 patch 96 144 patch 169 144 patch 170 144 patch 53 143 patch 92 143 patch 93 143 patch 94 143 patch 95 143 patch 96 143 patch 151 143 patch 152 143 patch 159 143 patch 169 143 patch 170 143 patch 171 143 patch 94 142 patch 95 142 patch 149 142 patch 53 141 patch 94 141 patch 95 141 patch 148 141 patch 149 141 patch 152 141 patch 153 141 patch 172 141 patch 173 141 patch 94 140 patch 95 140 patch 96 140 patch 148 140 patch 174 140 patch 84 139 patch 93 139 patch 94 139 patch 95 139 patch 96 139 patch 97 139 patch 174 139 patch 82 138 patch 83 138 patch 84 138 patch 91 138 patch 92 138 patch 93 138 patch 94 138 patch 96 138 patch 97 138 patch 105 138 patch 149 138 patch 150 138 patch 174 138 patch 82 137 patch 83 137 patch 91 137 patch 92 137 patch 93 137 patch 94 137 patch 96 137 patch 97 137 patch 98 137 patch 99 137 patch 105 137 patch 150 137 patch 174 137 patch 88 136 patch 89 136 patch 90 136 patch 91 136 patch 92 136 patch 93 136 patch 96 136 patch 97 136 patch 98 136 patch 99 136 patch 148 136 patch 149 136 patch 173 136 patch 90 135 patch 91 135 patch 92 135 patch 93 135 patch 94 135 patch 96 135 patch 97 135 patch 98 135 patch 99 135 patch 148 135 patch 149 135 patch 175 135 patch 176 135 patch 180 135 patch 181 135 patch 182 135 patch 93 134 patch 94 134 patch 95 134 patch 98 134 patch 99 134 patch 147 134 patch 148 134 patch 149 134 patch 176 134 patch 177 134 patch 180 134 patch 181 134 patch 92 133 patch 93 133 patch 94 133 patch 95 133 patch 96 133 patch 97 133 patch 98 133 patch 99 133 patch 100 133 patch 148 133 patch 181 133 patch 184 133 patch 185 133 patch 186 133 patch 93 132 patch 94 132 patch 95 132 patch 96 132 patch 97 132 patch 98 132 patch 99 132 patch 181 132 patch 184 132 patch 185 132 patch 186 132 patch 187 132 patch 188 132 patch 97 131 patch 98 131 patch 185 131 patch 186 131 patch 187 131 patch 144 130 patch 181 130 patch 182 130 patch 143 129 patch 144 129 patch 182 129 patch 144 128 patch 145 128 patch 182 128 patch 144 127 patch 145 127 patch 182 127 patch 183 127 patch 184 127 patch 185 127 patch 186 127 patch 145 126 patch 146 126 patch 186 126 patch 145 125 patch 186 125 patch 187 125 patch 145 124 patch 146 124 patch 147 124 patch 148 124 patch 186 124 patch 145 123 patch 146 123 patch 148 123 patch 143 122 patch 144 122 patch 148 122 patch 149 122 patch 185 122 patch 149 121 patch 185 121 patch 186 120 patch 188 120 patch 188 119 patch 188 118 patch 146 117 patch 147 117 patch 186 117 patch 188 117 patch 189 117 patch 149 116 patch 185 116 patch 186 116 patch 187 116 patch 184 115 patch 185 115 patch 186 115 patch 149 114 patch 184 114 patch 185 114 patch 149 113 patch 185 113 patch 149 112 patch 185 112 patch 186 112 patch 187 112 patch 178 111 patch 179 111 patch 184 111 patch 185 111 patch 186 111 patch 187 111 patch 149 110 patch 150 110 patch 180 110 patch 184 110 patch 185 110 patch 186 110 patch 180 109 patch 182 109 patch 183 109 patch 184 109 patch 185 109 patch 186 109 patch 132 108 patch 181 108 patch 182 108 patch 183 108 patch 184 108 patch 185 108 patch 129 107 patch 130 107 patch 131 107 patch 132 107 patch 134 107 patch 181 107 patch 129 106 patch 130 106 patch 131 106 patch 150 106 patch 177 106 patch 130 105 patch 131 105 patch 178 105 patch 179 105 patch 129 104 patch 130 104 patch 178 104 patch 179 104 patch 127 103 patch 128 103 patch 129 103 patch 130 103 patch 127 102 patch 128 102 patch 138 102 patch 144 102 patch 179 102 patch 125 101 patch 126 101 patch 127 101 patch 128 101 patch 145 101 patch 146 101 patch 147 101 patch 175 101 patch 176 101 patch 177 101 patch 178 101 patch 179 101 patch 126 100 patch 127 100 patch 128 100 patch 147 100 patch 164 100 patch 165 100 patch 166 100 patch 167 100 patch 175 100 patch 176 100 patch 177 100 patch 178 100 patch 129 99 patch 146 99 patch 147 99 patch 153 99 patch 154 99 patch 166 99 patch 167 99 patch 168 99 patch 169 99 patch 170 99 patch 174 99 patch 176 99 patch 177 99 patch 178 99 patch 128 98 patch 129 98 patch 137 98 patch 147 98 patch 155 98 patch 162 98 patch 163 98 patch 167 98 patch 168 98 patch 169 98 patch 170 98 patch 171 98 patch 172 98 patch 174 98 patch 175 98 patch 128 97 patch 129 97 patch 131 97 patch 137 97 patch 146 97 patch 147 97 patch 154 97 patch 155 97 patch 161 97 patch 162 97 patch 163 97 patch 172 97 patch 173 97 patch 174 97 patch 175 97 patch 130 96 patch 131 96 patch 147 96 patch 148 96 patch 155 96 patch 131 95 patch 132 95 patch 133 95 patch 134 95 patch 135 95 patch 136 95 patch 137 95 patch 147 95 patch 148 95 patch 155 95 patch 131 94 patch 132 94 patch 133 94 patch 135 94 patch 136 94 patch 137 94 patch 148 94 patch 151 94 patch 155 94 patch 156 94 patch 158 94 patch 131 93 patch 132 93 patch 149 93 patch 150 93 patch 151 93 patch 156 93 patch 131 92 patch 132 92 patch 149 92 patch 150 92 patch 151 92 patch 155 92 patch 156 92 patch 149 91 patch 150 91 patch 151 91 patch 155 91 patch 156 91 patch 157 91 patch 152 90 patch 156 90 patch 157 90 patch 152 89 patch 153 89 patch 156 89 patch 157 89 patch 158 89 patch 153 88 patch 156 88 patch 159 88 patch 152 87 patch 158 87 patch 152 86 patch 153 86 patch 70 74 patch 67 73 patch 99 73 patch 100 73 patch 118 73 patch 67 72 patch 68 72 patch 91 72 patch 98 72 patch 99 72 patch 100 72 patch 101 72 patch 102 72 patch 117 72 patch 118 72 patch 67 71 patch 68 71 patch 69 71 patch 70 71 patch 71 71 patch 72 71 patch 101 71 patch 102 71 patch 107 71 patch 114 71 patch 115 71 patch 116 71 patch 118 71 patch 119 71 patch 69 70 patch 70 70 patch 71 70 patch 72 70 patch 92 70 patch 99 70 patch 102 70 patch 107 70 patch 108 70 patch 114 70 patch 115 70 patch 116 70 patch 118 70 patch 119 70 patch 120 70 patch 64 69 patch 65 69 patch 69 69 patch 70 69 patch 71 69 patch 73 69 patch 74 69 patch 92 69 patch 93 69 patch 94 69 patch 115 69 patch 116 69 patch 119 69 patch 120 69 patch 121 69 patch 122 69 patch 65 68 patch 66 68 patch 67 68 patch 69 68 patch 70 68 patch 71 68 patch 74 68 patch 75 68 patch 92 68 patch 93 68 patch 94 68 patch 95 68 patch 96 68 patch 98 68 patch 115 68 patch 116 68 patch 117 68 patch 120 68 patch 121 68 patch 122 68 patch 123 68 patch 68 67 patch 69 67 patch 71 67 patch 74 67 patch 75 67 patch 120 67 patch 121 67 patch 123 67 patch 76 66 patch 116 66 patch 118 66 patch 121 66 patch 123 66 patch 76 65 patch 77 65 patch 111 65 patch 117 65 patch 122 65 patch 123 65 patch 74 64 patch 77 64 patch 112 64 patch 117 64 patch 118 64 patch 119 64 patch 121 64 patch 122 64 patch 123 64 patch 125 64 patch 74 63 patch 75 63 patch 78 63 patch 112 63 patch 117 63 patch 118 63 patch 119 63 patch 123 63 patch 124 63 patch 125 63 patch 126 63 patch 75 62 patch 76 62 patch 77 62 patch 110 62 patch 112 62 patch 117 62 patch 118 62 patch 119 62 patch 123 62 patch 124 62 patch 125 62 patch 95 61 patch 110 61 patch 117 61 patch 118 61 patch 119 61 patch 120 61 patch 123 61 patch 124 61 patch 125 61 patch 111 60 patch 120 60 patch 124 60 patch 125 60 patch 94 59 patch 120 59 patch 124 59 patch 94 58 patch 100 58 patch 101 58 patch 102 58 patch 103 58 patch 112 58 patch 113 58 patch 121 58 patch 124 58 patch 125 58 patch 94 57 patch 96 57 patch 103 57 patch 104 57 patch 112 57 patch 113 57 patch 121 57 patch 122 57 patch 123 57 patch 94 56 patch 96 56 patch 97 56 patch 98 56 patch 99 56 patch 100 56 patch 104 56 patch 113 56 patch 123 56 patch 124 56 patch 94 55 patch 96 55 patch 97 55 patch 98 55 patch 99 55 patch 113 55 patch 114 55 patch 115 55 patch 95 54 patch 96 54 patch 98 54 patch 99 54 patch 103 54 patch 104 54 patch 105 54 patch 107 54 patch 113 54 patch 114 54 patch 115 54 patch 106 53 patch 107 53 patch 113 53 patch 114 53 patch 115 53 patch 106 52 patch 107 52 patch 110 52 patch 111 52 patch 112 52 patch 113 52 patch 115 52 patch 106 51 patch 107 51 patch 109 51 patch 110 51 patch 111 51 patch 112 51 patch 113 51 patch 114 51 patch 115 51 patch 107 50 patch 111 50 patch 107 49 patch 108 49 patch 106 48 patch 108 48 patch 109 48 patch 106 47 patch 112 47 patch 106 46 patch 107 46 patch 108 46 patch 109 46 patch 110 46 patch 111 46 patch 107 45 patch 108 45 patch 109 45 patch 110 45 patch 111 45 patch 21 38 patch 21 37 patch 73 28 patch 36 21 patch 33 20 patch 34 20 patch 35 20 patch 36 20 patch 33 19 patch 34 19 patch 35 19 patch 36 19 patch 37 16 patch 50 16 patch 51 16 patch 38 15 patch 49 15 patch 50 15 patch 51 15 patch 52 15 patch 37 14 patch 49 14 patch 50 14 patch 36 10)  [set pcolor 5]
+  ask (patch-set patch 165 233 patch 165 232 patch 166 232 patch 168 232 patch 130 231 patch 167 231 patch 170 231 patch 171 231 patch 130 230 patch 131 230 patch 132 230 patch 133 230 patch 167 230 patch 172 230 patch 130 229 patch 129 228 patch 157 228 patch 172 228 patch 130 227 patch 158 227 patch 159 227 patch 171 227 patch 172 227 patch 130 226 patch 131 226 patch 133 226 patch 159 226 patch 165 226 patch 168 226 patch 169 226 patch 170 226 patch 172 226 patch 160 225 patch 165 225 patch 170 225 patch 116 224 patch 117 224 patch 158 224 patch 160 224 patch 170 224 patch 159 223 patch 160 223 patch 163 223 patch 164 223 patch 126 222 patch 158 222 patch 159 222 patch 160 222 patch 161 222 patch 162 222 patch 163 222 patch 164 222 patch 165 222 patch 166 222 patch 167 222 patch 169 222 patch 170 222 patch 173 222 patch 174 222 patch 125 221 patch 126 221 patch 128 221 patch 129 221 patch 159 221 patch 160 221 patch 161 221 patch 162 221 patch 163 221 patch 164 221 patch 165 221 patch 166 221 patch 167 221 patch 169 221 patch 170 221 patch 172 221 patch 124 220 patch 125 220 patch 126 220 patch 127 220 patch 128 220 patch 129 220 patch 159 220 patch 160 220 patch 161 220 patch 163 220 patch 164 220 patch 165 220 patch 166 220 patch 167 220 patch 169 220 patch 170 220 patch 171 220 patch 172 220 patch 173 220 patch 124 219 patch 158 219 patch 161 219 patch 166 219 patch 167 219 patch 168 219 patch 169 219 patch 170 219 patch 171 219 patch 124 218 patch 132 218 patch 158 218 patch 159 218 patch 160 218 patch 161 218 patch 168 218 patch 169 218 patch 121 217 patch 123 217 patch 124 217 patch 133 217 patch 134 217 patch 157 217 patch 158 217 patch 161 217 patch 169 217 patch 173 217 patch 177 217 patch 113 216 patch 120 216 patch 121 216 patch 122 216 patch 134 216 patch 147 216 patch 157 216 patch 158 216 patch 160 216 patch 169 216 patch 176 216 patch 177 216 patch 113 215 patch 114 215 patch 115 215 patch 116 215 patch 117 215 patch 120 215 patch 121 215 patch 122 215 patch 123 215 patch 133 215 patch 145 215 patch 146 215 patch 160 215 patch 167 215 patch 170 215 patch 171 215 patch 176 215 patch 115 214 patch 116 214 patch 117 214 patch 118 214 patch 119 214 patch 120 214 patch 121 214 patch 122 214 patch 123 214 patch 132 214 patch 145 214 patch 146 214 patch 169 214 patch 123 213 patch 130 213 patch 131 213 patch 132 213 patch 145 213 patch 147 213 patch 160 213 patch 161 213 patch 162 213 patch 169 213 patch 170 213 patch 129 212 patch 130 212 patch 131 212 patch 132 212 patch 133 212 patch 134 212 patch 140 212 patch 145 212 patch 147 212 patch 148 212 patch 149 212 patch 150 212 patch 160 212 patch 161 212 patch 162 212 patch 169 212 patch 170 212 patch 171 212 patch 177 212 patch 125 211 patch 126 211 patch 129 211 patch 130 211 patch 131 211 patch 132 211 patch 133 211 patch 134 211 patch 137 211 patch 139 211 patch 141 211 patch 142 211 patch 143 211 patch 145 211 patch 146 211 patch 147 211 patch 148 211 patch 149 211 patch 150 211 patch 151 211 patch 156 211 patch 157 211 patch 158 211 patch 159 211 patch 160 211 patch 161 211 patch 162 211 patch 170 211 patch 171 211 patch 123 210 patch 124 210 patch 129 210 patch 130 210 patch 131 210 patch 132 210 patch 136 210 patch 137 210 patch 138 210 patch 139 210 patch 144 210 patch 146 210 patch 148 210 patch 149 210 patch 150 210 patch 151 210 patch 158 210 patch 159 210 patch 160 210 patch 161 210 patch 170 210 patch 171 210 patch 173 210 patch 117 209 patch 118 209 patch 130 209 patch 136 209 patch 138 209 patch 139 209 patch 140 209 patch 141 209 patch 148 209 patch 171 209 patch 173 209 patch 99 208 patch 100 208 patch 101 208 patch 102 208 patch 103 208 patch 104 208 patch 105 208 patch 117 208 patch 118 208 patch 136 208 patch 171 208 patch 172 208 patch 99 207 patch 100 207 patch 101 207 patch 102 207 patch 103 207 patch 104 207 patch 106 207 patch 107 207 patch 117 207 patch 118 207 patch 120 207 patch 121 207 patch 122 207 patch 124 207 patch 139 207 patch 140 207 patch 141 207 patch 142 207 patch 147 207 patch 154 207 patch 155 207 patch 171 207 patch 172 207 patch 173 207 patch 200 207 patch 201 207 patch 87 206 patch 98 206 patch 99 206 patch 100 206 patch 101 206 patch 102 206 patch 108 206 patch 118 206 patch 119 206 patch 120 206 patch 121 206 patch 123 206 patch 137 206 patch 138 206 patch 139 206 patch 140 206 patch 141 206 patch 142 206 patch 144 206 patch 145 206 patch 147 206 patch 154 206 patch 155 206 patch 156 206 patch 172 206 patch 173 206 patch 192 206 patch 200 206 patch 201 206 patch 202 206 patch 203 206 patch 204 206 patch 108 205 patch 109 205 patch 118 205 patch 123 205 patch 124 205 patch 136 205 patch 140 205 patch 141 205 patch 142 205 patch 145 205 patch 146 205 patch 153 205 patch 172 205 patch 173 205 patch 183 205 patch 200 205 patch 201 205 patch 202 205 patch 98 204 patch 110 204 patch 118 204 patch 123 204 patch 124 204 patch 136 204 patch 140 204 patch 141 204 patch 143 204 patch 145 204 patch 146 204 patch 149 204 patch 150 204 patch 153 204 patch 173 204 patch 174 204 patch 175 204 patch 176 204 patch 182 204 patch 183 204 patch 184 204 patch 185 204 patch 191 204 patch 192 204 patch 193 204 patch 194 204 patch 198 204 patch 199 204 patch 205 204 patch 82 203 patch 85 203 patch 96 203 patch 97 203 patch 124 203 patch 136 203 patch 137 203 patch 138 203 patch 139 203 patch 140 203 patch 146 203 patch 150 203 patch 153 203 patch 174 203 patch 175 203 patch 176 203 patch 177 203 patch 178 203 patch 179 203 patch 180 203 patch 181 203 patch 182 203 patch 183 203 patch 184 203 patch 185 203 patch 191 203 patch 194 203 patch 205 203 patch 82 202 patch 85 202 patch 121 202 patch 123 202 patch 124 202 patch 136 202 patch 139 202 patch 140 202 patch 141 202 patch 150 202 patch 153 202 patch 177 202 patch 178 202 patch 179 202 patch 180 202 patch 185 202 patch 190 202 patch 82 201 patch 86 201 patch 109 201 patch 114 201 patch 116 201 patch 126 201 patch 128 201 patch 129 201 patch 130 201 patch 146 201 patch 147 201 patch 150 201 patch 153 201 patch 154 201 patch 190 201 patch 194 201 patch 195 201 patch 197 201 patch 198 201 patch 206 201 patch 85 200 patch 86 200 patch 87 200 patch 97 200 patch 108 200 patch 114 200 patch 117 200 patch 126 200 patch 127 200 patch 128 200 patch 129 200 patch 131 200 patch 148 200 patch 150 200 patch 153 200 patch 154 200 patch 155 200 patch 156 200 patch 157 200 patch 158 200 patch 159 200 patch 160 200 patch 161 200 patch 162 200 patch 163 200 patch 164 200 patch 185 200 patch 186 200 patch 187 200 patch 188 200 patch 189 200 patch 190 200 patch 191 200 patch 196 200 patch 197 200 patch 206 200 patch 207 200 patch 85 199 patch 97 199 patch 109 199 patch 110 199 patch 111 199 patch 114 199 patch 115 199 patch 117 199 patch 125 199 patch 126 199 patch 127 199 patch 128 199 patch 129 199 patch 130 199 patch 131 199 patch 142 199 patch 143 199 patch 153 199 patch 154 199 patch 155 199 patch 156 199 patch 157 199 patch 158 199 patch 159 199 patch 160 199 patch 161 199 patch 162 199 patch 163 199 patch 164 199 patch 165 199 patch 166 199 patch 85 198 patch 89 198 patch 90 198 patch 91 198 patch 92 198 patch 111 198 patch 113 198 patch 124 198 patch 128 198 patch 129 198 patch 130 198 patch 131 198 patch 140 198 patch 141 198 patch 142 198 patch 156 198 patch 157 198 patch 158 198 patch 159 198 patch 160 198 patch 161 198 patch 162 198 patch 163 198 patch 164 198 patch 165 198 patch 166 198 patch 86 197 patch 87 197 patch 111 197 patch 112 197 patch 113 197 patch 119 197 patch 125 197 patch 130 197 patch 131 197 patch 140 197 patch 141 197 patch 142 197 patch 158 197 patch 159 197 patch 160 197 patch 161 197 patch 162 197 patch 163 197 patch 164 197 patch 165 197 patch 166 197 patch 167 197 patch 169 197 patch 205 197 patch 88 196 patch 92 196 patch 93 196 patch 120 196 patch 129 196 patch 130 196 patch 131 196 patch 141 196 patch 142 196 patch 144 196 patch 145 196 patch 159 196 patch 160 196 patch 161 196 patch 162 196 patch 163 196 patch 164 196 patch 165 196 patch 166 196 patch 167 196 patch 168 196 patch 169 196 patch 170 196 patch 171 196 patch 172 196 patch 204 196 patch 89 195 patch 90 195 patch 91 195 patch 120 195 patch 121 195 patch 131 195 patch 143 195 patch 144 195 patch 145 195 patch 160 195 patch 161 195 patch 162 195 patch 163 195 patch 164 195 patch 165 195 patch 168 195 patch 169 195 patch 170 195 patch 171 195 patch 172 195 patch 173 195 patch 204 195 patch 94 194 patch 101 194 patch 119 194 patch 120 194 patch 121 194 patch 144 194 patch 160 194 patch 161 194 patch 162 194 patch 164 194 patch 165 194 patch 169 194 patch 170 194 patch 172 194 patch 173 194 patch 199 194 patch 203 194 patch 94 193 patch 101 193 patch 119 193 patch 120 193 patch 121 193 patch 136 193 patch 146 193 patch 162 193 patch 169 193 patch 170 193 patch 171 193 patch 172 193 patch 173 193 patch 174 193 patch 199 193 patch 200 193 patch 201 193 patch 202 193 patch 89 192 patch 94 192 patch 120 192 patch 121 192 patch 122 192 patch 123 192 patch 124 192 patch 136 192 patch 146 192 patch 166 192 patch 169 192 patch 170 192 patch 171 192 patch 172 192 patch 173 192 patch 174 192 patch 205 192 patch 206 192 patch 87 191 patch 88 191 patch 89 191 patch 97 191 patch 98 191 patch 120 191 patch 121 191 patch 122 191 patch 123 191 patch 124 191 patch 125 191 patch 126 191 patch 127 191 patch 150 191 patch 151 191 patch 152 191 patch 158 191 patch 159 191 patch 160 191 patch 166 191 patch 171 191 patch 172 191 patch 173 191 patch 174 191 patch 175 191 patch 189 191 patch 190 191 patch 203 191 patch 204 191 patch 205 191 patch 206 191 patch 86 190 patch 87 190 patch 88 190 patch 90 190 patch 97 190 patch 98 190 patch 120 190 patch 121 190 patch 122 190 patch 123 190 patch 124 190 patch 127 190 patch 128 190 patch 152 190 patch 166 190 patch 172 190 patch 173 190 patch 174 190 patch 175 190 patch 184 190 patch 185 190 patch 186 190 patch 187 190 patch 188 190 patch 189 190 patch 190 190 patch 191 190 patch 192 190 patch 193 190 patch 206 190 patch 207 190 patch 97 189 patch 98 189 patch 127 189 patch 128 189 patch 129 189 patch 166 189 patch 172 189 patch 173 189 patch 174 189 patch 175 189 patch 182 189 patch 183 189 patch 184 189 patch 192 189 patch 193 189 patch 62 188 patch 85 188 patch 86 188 patch 87 188 patch 98 188 patch 128 188 patch 129 188 patch 130 188 patch 131 188 patch 132 188 patch 165 188 patch 173 188 patch 174 188 patch 175 188 patch 176 188 patch 177 188 patch 183 188 patch 184 188 patch 185 188 patch 186 188 patch 192 188 patch 194 188 patch 195 188 patch 63 187 patch 85 187 patch 99 187 patch 106 187 patch 128 187 patch 129 187 patch 130 187 patch 131 187 patch 164 187 patch 165 187 patch 166 187 patch 167 187 patch 173 187 patch 177 187 patch 183 187 patch 187 187 patch 60 186 patch 84 186 patch 99 186 patch 100 186 patch 106 186 patch 107 186 patch 129 186 patch 130 186 patch 131 186 patch 132 186 patch 141 186 patch 164 186 patch 165 186 patch 177 186 patch 183 186 patch 196 186 patch 197 186 patch 198 186 patch 60 185 patch 62 185 patch 73 185 patch 84 185 patch 85 185 patch 100 185 patch 106 185 patch 107 185 patch 132 185 patch 159 185 patch 160 185 patch 197 185 patch 198 185 patch 199 185 patch 210 185 patch 211 185 patch 212 185 patch 213 185 patch 73 184 patch 74 184 patch 82 184 patch 83 184 patch 100 184 patch 101 184 patch 108 184 patch 109 184 patch 132 184 patch 133 184 patch 138 184 patch 139 184 patch 159 184 patch 160 184 patch 174 184 patch 175 184 patch 176 184 patch 177 184 patch 73 183 patch 74 183 patch 75 183 patch 76 183 patch 82 183 patch 85 183 patch 86 183 patch 100 183 patch 110 183 patch 111 183 patch 132 183 patch 133 183 patch 139 183 patch 160 183 patch 161 183 patch 205 183 patch 206 183 patch 207 183 patch 72 182 patch 76 182 patch 85 182 patch 86 182 patch 87 182 patch 98 182 patch 99 182 patch 132 182 patch 133 182 patch 161 182 patch 204 182 patch 207 182 patch 209 182 patch 210 182 patch 72 181 patch 76 181 patch 80 181 patch 81 181 patch 82 181 patch 83 181 patch 87 181 patch 98 181 patch 99 181 patch 111 181 patch 112 181 patch 132 181 patch 133 181 patch 134 181 patch 206 181 patch 207 181 patch 208 181 patch 209 181 patch 210 181 patch 211 181 patch 71 180 patch 76 180 patch 80 180 patch 81 180 patch 82 180 patch 83 180 patch 84 180 patch 86 180 patch 87 180 patch 98 180 patch 99 180 patch 102 180 patch 111 180 patch 133 180 patch 134 180 patch 135 180 patch 210 180 patch 211 180 patch 212 180 patch 76 179 patch 80 179 patch 83 179 patch 85 179 patch 86 179 patch 97 179 patch 98 179 patch 102 179 patch 111 179 patch 135 179 patch 136 179 patch 205 179 patch 206 179 patch 208 179 patch 209 179 patch 212 179 patch 213 179 patch 75 178 patch 76 178 patch 78 178 patch 79 178 patch 85 178 patch 86 178 patch 98 178 patch 107 178 patch 108 178 patch 109 178 patch 110 178 patch 111 178 patch 135 178 patch 136 178 patch 196 178 patch 206 178 patch 213 178 patch 74 177 patch 76 177 patch 78 177 patch 79 177 patch 86 177 patch 97 177 patch 98 177 patch 99 177 patch 107 177 patch 109 177 patch 114 177 patch 134 177 patch 162 177 patch 163 177 patch 197 177 patch 207 177 patch 208 177 patch 78 176 patch 96 176 patch 97 176 patch 98 176 patch 99 176 patch 103 176 patch 104 176 patch 109 176 patch 110 176 patch 133 176 patch 134 176 patch 135 176 patch 161 176 patch 162 176 patch 163 176 patch 197 176 patch 198 176 patch 210 176 patch 214 176 patch 78 175 patch 83 175 patch 84 175 patch 85 175 patch 96 175 patch 97 175 patch 98 175 patch 99 175 patch 103 175 patch 109 175 patch 110 175 patch 115 175 patch 133 175 patch 159 175 patch 160 175 patch 161 175 patch 162 175 patch 163 175 patch 212 175 patch 214 175 patch 217 175 patch 218 175 patch 82 174 patch 85 174 patch 87 174 patch 95 174 patch 96 174 patch 97 174 patch 98 174 patch 99 174 patch 103 174 patch 110 174 patch 133 174 patch 134 174 patch 159 174 patch 164 174 patch 218 174 patch 223 174 patch 224 174 patch 225 174 patch 226 174 patch 227 174 patch 85 173 patch 87 173 patch 88 173 patch 89 173 patch 95 173 patch 96 173 patch 97 173 patch 98 173 patch 99 173 patch 103 173 patch 110 173 patch 111 173 patch 133 173 patch 134 173 patch 163 173 patch 164 173 patch 198 173 patch 199 173 patch 219 173 patch 222 173 patch 223 173 patch 224 173 patch 225 173 patch 228 173 patch 82 172 patch 83 172 patch 85 172 patch 95 172 patch 96 172 patch 97 172 patch 98 172 patch 102 172 patch 103 172 patch 111 172 patch 132 172 patch 133 172 patch 134 172 patch 200 172 patch 212 172 patch 218 172 patch 221 172 patch 63 171 patch 83 171 patch 90 171 patch 96 171 patch 97 171 patch 98 171 patch 102 171 patch 110 171 patch 111 171 patch 112 171 patch 128 171 patch 132 171 patch 133 171 patch 134 171 patch 135 171 patch 136 171 patch 137 171 patch 221 171 patch 225 171 patch 63 170 patch 83 170 patch 89 170 patch 98 170 patch 99 170 patch 102 170 patch 110 170 patch 111 170 patch 133 170 patch 134 170 patch 135 170 patch 136 170 patch 137 170 patch 195 170 patch 196 170 patch 197 170 patch 217 170 patch 63 169 patch 88 169 patch 89 169 patch 99 169 patch 110 169 patch 131 169 patch 132 169 patch 133 169 patch 134 169 patch 138 169 patch 139 169 patch 198 169 patch 199 169 patch 205 169 patch 206 169 patch 44 168 patch 46 168 patch 84 168 patch 88 168 patch 99 168 patch 110 168 patch 132 168 patch 133 168 patch 190 168 patch 201 168 patch 202 168 patch 205 168 patch 206 168 patch 208 168 patch 44 167 patch 45 167 patch 82 167 patch 83 167 patch 99 167 patch 110 167 patch 111 167 patch 132 167 patch 133 167 patch 188 167 patch 189 167 patch 205 167 patch 206 167 patch 209 167 patch 210 167 patch 211 167 patch 212 167 patch 46 166 patch 82 166 patch 98 166 patch 110 166 patch 111 166 patch 112 166 patch 113 166 patch 127 166 patch 132 166 patch 133 166 patch 134 166 patch 187 166 patch 188 166 patch 189 166 patch 199 166 patch 201 166 patch 205 166 patch 209 166 patch 210 166 patch 82 165 patch 83 165 patch 84 165 patch 85 165 patch 86 165 patch 87 165 patch 88 165 patch 98 165 patch 99 165 patch 109 165 patch 110 165 patch 111 165 patch 112 165 patch 113 165 patch 114 165 patch 115 165 patch 124 165 patch 132 165 patch 133 165 patch 134 165 patch 135 165 patch 187 165 patch 199 165 patch 201 165 patch 202 165 patch 203 165 patch 204 165 patch 210 165 patch 211 165 patch 224 165 patch 225 165 patch 226 165 patch 87 164 patch 88 164 patch 89 164 patch 90 164 patch 91 164 patch 97 164 patch 98 164 patch 110 164 patch 111 164 patch 112 164 patch 113 164 patch 114 164 patch 115 164 patch 133 164 patch 134 164 patch 135 164 patch 136 164 patch 185 164 patch 186 164 patch 224 164 patch 225 164 patch 85 163 patch 87 163 patch 88 163 patch 89 163 patch 90 163 patch 91 163 patch 92 163 patch 93 163 patch 97 163 patch 98 163 patch 114 163 patch 115 163 patch 134 163 patch 135 163 patch 136 163 patch 138 163 patch 139 163 patch 140 163 patch 185 163 patch 186 163 patch 187 163 patch 188 163 patch 189 163 patch 202 163 patch 52 162 patch 53 162 patch 68 162 patch 87 162 patch 89 162 patch 90 162 patch 94 162 patch 95 162 patch 115 162 patch 116 162 patch 126 162 patch 127 162 patch 128 162 patch 129 162 patch 130 162 patch 131 162 patch 132 162 patch 133 162 patch 134 162 patch 135 162 patch 136 162 patch 137 162 patch 138 162 patch 139 162 patch 141 162 patch 142 162 patch 186 162 patch 188 162 patch 189 162 patch 190 162 patch 193 162 patch 200 162 patch 201 162 patch 204 162 patch 52 161 patch 68 161 patch 69 161 patch 70 161 patch 77 161 patch 86 161 patch 87 161 patch 88 161 patch 89 161 patch 90 161 patch 116 161 patch 126 161 patch 127 161 patch 128 161 patch 129 161 patch 134 161 patch 135 161 patch 136 161 patch 137 161 patch 138 161 patch 141 161 patch 188 161 patch 189 161 patch 193 161 patch 200 161 patch 202 161 patch 206 161 patch 52 160 patch 58 160 patch 59 160 patch 60 160 patch 61 160 patch 62 160 patch 78 160 patch 83 160 patch 86 160 patch 87 160 patch 115 160 patch 116 160 patch 125 160 patch 126 160 patch 127 160 patch 128 160 patch 190 160 patch 191 160 patch 192 160 patch 202 160 patch 53 159 patch 59 159 patch 74 159 patch 85 159 patch 86 159 patch 87 159 patch 116 159 patch 117 159 patch 118 159 patch 123 159 patch 125 159 patch 126 159 patch 128 159 patch 138 159 patch 139 159 patch 59 158 patch 62 158 patch 63 158 patch 75 158 patch 85 158 patch 86 158 patch 116 158 patch 117 158 patch 118 158 patch 122 158 patch 123 158 patch 128 158 patch 139 158 patch 140 158 patch 59 157 patch 74 157 patch 95 157 patch 116 157 patch 117 157 patch 118 157 patch 122 157 patch 74 156 patch 116 156 patch 117 156 patch 118 156 patch 122 156 patch 127 156 patch 105 155 patch 113 155 patch 116 155 patch 117 155 patch 118 155 patch 127 155 patch 128 155 patch 129 155 patch 100 154 patch 101 154 patch 105 154 patch 106 154 patch 107 154 patch 108 154 patch 114 154 patch 115 154 patch 116 154 patch 117 154 patch 118 154 patch 128 154 patch 98 153 patch 100 153 patch 102 153 patch 105 153 patch 106 153 patch 107 153 patch 108 153 patch 114 153 patch 115 153 patch 117 153 patch 118 153 patch 128 153 patch 129 153 patch 92 152 patch 99 152 patch 102 152 patch 104 152 patch 105 152 patch 106 152 patch 107 152 patch 108 152 patch 114 152 patch 115 152 patch 116 152 patch 117 152 patch 120 152 patch 92 151 patch 93 151 patch 94 151 patch 100 151 patch 101 151 patch 102 151 patch 103 151 patch 104 151 patch 105 151 patch 106 151 patch 115 151 patch 119 151 patch 89 150 patch 90 150 patch 91 150 patch 92 150 patch 95 150 patch 96 150 patch 97 150 patch 104 150 patch 105 150 patch 106 150 patch 112 150 patch 131 150 patch 132 150 patch 133 150 patch 89 149 patch 90 149 patch 91 149 patch 97 149 patch 98 149 patch 106 149 patch 129 149 patch 158 149 patch 159 149 patch 160 149 patch 161 149 patch 90 148 patch 91 148 patch 98 148 patch 99 148 patch 105 148 patch 129 148 patch 157 148 patch 158 148 patch 159 148 patch 160 148 patch 161 148 patch 162 148 patch 163 148 patch 164 148 patch 90 147 patch 97 147 patch 98 147 patch 99 147 patch 100 147 patch 105 147 patch 157 147 patch 158 147 patch 159 147 patch 161 147 patch 164 147 patch 165 147 patch 86 146 patch 97 146 patch 98 146 patch 99 146 patch 100 146 patch 106 146 patch 156 146 patch 157 146 patch 158 146 patch 159 146 patch 160 146 patch 164 146 patch 165 146 patch 166 146 patch 167 146 patch 168 146 patch 169 146 patch 96 145 patch 97 145 patch 98 145 patch 99 145 patch 100 145 patch 101 145 patch 106 145 patch 156 145 patch 157 145 patch 158 145 patch 159 145 patch 160 145 patch 168 145 patch 169 145 patch 170 145 patch 53 144 patch 97 144 patch 98 144 patch 99 144 patch 100 144 patch 101 144 patch 102 144 patch 104 144 patch 106 144 patch 151 144 patch 152 144 patch 153 144 patch 155 144 patch 156 144 patch 157 144 patch 158 144 patch 159 144 patch 171 144 patch 52 143 patch 54 143 patch 91 143 patch 97 143 patch 98 143 patch 99 143 patch 100 143 patch 101 143 patch 102 143 patch 104 143 patch 107 143 patch 150 143 patch 153 143 patch 154 143 patch 155 143 patch 156 143 patch 157 143 patch 53 142 patch 54 142 patch 93 142 patch 96 142 patch 97 142 patch 98 142 patch 100 142 patch 101 142 patch 102 142 patch 103 142 patch 104 142 patch 108 142 patch 148 142 patch 171 142 patch 172 142 patch 173 142 patch 174 142 patch 52 141 patch 93 141 patch 96 141 patch 97 141 patch 98 141 patch 104 141 patch 174 141 patch 175 141 patch 52 140 patch 53 140 patch 83 140 patch 84 140 patch 91 140 patch 92 140 patch 93 140 patch 97 140 patch 98 140 patch 99 140 patch 100 140 patch 175 140 patch 52 139 patch 53 139 patch 54 139 patch 80 139 patch 81 139 patch 82 139 patch 83 139 patch 86 139 patch 90 139 patch 91 139 patch 92 139 patch 98 139 patch 99 139 patch 100 139 patch 101 139 patch 104 139 patch 105 139 patch 148 139 patch 175 139 patch 80 138 patch 81 138 patch 85 138 patch 86 138 patch 89 138 patch 90 138 patch 98 138 patch 99 138 patch 100 138 patch 106 138 patch 144 138 patch 145 138 patch 146 138 patch 147 138 patch 148 138 patch 79 137 patch 80 137 patch 81 137 patch 84 137 patch 85 137 patch 89 137 patch 90 137 patch 100 137 patch 106 137 patch 147 137 patch 148 137 patch 175 137 patch 176 137 patch 177 137 patch 179 137 patch 180 137 patch 79 136 patch 80 136 patch 84 136 patch 100 136 patch 105 136 patch 106 136 patch 107 136 patch 147 136 patch 174 136 patch 175 136 patch 176 136 patch 177 136 patch 178 136 patch 179 136 patch 180 136 patch 181 136 patch 182 136 patch 78 135 patch 79 135 patch 80 135 patch 87 135 patch 88 135 patch 89 135 patch 100 135 patch 147 135 patch 174 135 patch 177 135 patch 178 135 patch 179 135 patch 185 135 patch 89 134 patch 90 134 patch 91 134 patch 92 134 patch 100 134 patch 101 134 patch 146 134 patch 178 134 patch 179 134 patch 182 134 patch 185 134 patch 186 134 patch 101 133 patch 145 133 patch 146 133 patch 147 133 patch 177 133 patch 182 133 patch 187 133 patch 188 133 patch 92 132 patch 100 132 patch 145 132 patch 146 132 patch 182 132 patch 183 132 patch 93 131 patch 94 131 patch 95 131 patch 96 131 patch 99 131 patch 100 131 patch 144 131 patch 145 131 patch 182 131 patch 183 131 patch 184 131 patch 188 131 patch 98 130 patch 99 130 patch 100 130 patch 143 130 patch 183 130 patch 184 130 patch 185 130 patch 186 130 patch 187 130 patch 188 130 patch 99 129 patch 100 129 patch 183 129 patch 184 129 patch 143 128 patch 183 128 patch 184 128 patch 185 128 patch 186 128 patch 187 128 patch 187 127 patch 144 126 patch 187 126 patch 144 125 patch 144 124 patch 187 124 patch 85 123 patch 147 123 patch 186 123 patch 82 122 patch 83 122 patch 84 122 patch 145 122 patch 146 122 patch 147 122 patch 186 122 patch 144 121 patch 148 121 patch 186 121 patch 149 120 patch 187 120 patch 149 119 patch 142 118 patch 143 118 patch 144 118 patch 145 118 patch 146 118 patch 147 118 patch 148 118 patch 149 118 patch 173 118 patch 189 118 patch 190 118 patch 143 117 patch 144 117 patch 145 117 patch 148 116 patch 188 116 patch 189 116 patch 149 115 patch 187 115 patch 188 115 patch 148 114 patch 186 114 patch 148 113 patch 175 113 patch 186 113 patch 187 113 patch 136 112 patch 137 112 patch 148 112 patch 175 112 patch 176 112 patch 148 111 patch 149 111 patch 150 111 patch 133 110 patch 138 110 patch 145 110 patch 147 110 patch 148 110 patch 176 110 patch 177 110 patch 178 110 patch 179 110 patch 132 109 patch 134 109 patch 138 109 patch 147 109 patch 176 109 patch 177 109 patch 178 109 patch 179 109 patch 129 108 patch 130 108 patch 131 108 patch 136 108 patch 138 108 patch 144 108 patch 177 108 patch 178 108 patch 179 108 patch 180 108 patch 138 107 patch 139 107 patch 177 107 patch 178 107 patch 179 107 patch 180 107 patch 182 107 patch 183 107 patch 184 107 patch 185 107 patch 128 106 patch 178 106 patch 179 106 patch 180 106 patch 181 106 patch 182 106 patch 183 106 patch 185 106 patch 128 105 patch 129 105 patch 180 105 patch 181 105 patch 185 105 patch 128 104 patch 180 104 patch 181 104 patch 182 104 patch 183 104 patch 139 103 patch 140 103 patch 141 103 patch 179 103 patch 126 102 patch 138 101 patch 144 101 patch 125 100 patch 138 100 patch 144 100 patch 145 100 patch 146 100 patch 157 100 patch 158 100 patch 127 99 patch 138 99 patch 142 99 patch 144 99 patch 145 99 patch 157 99 patch 158 99 patch 162 99 patch 163 99 patch 164 99 patch 165 99 patch 127 98 patch 138 98 patch 142 98 patch 143 98 patch 144 98 patch 145 98 patch 146 98 patch 156 98 patch 164 98 patch 176 98 patch 177 98 patch 138 97 patch 142 97 patch 143 97 patch 144 97 patch 145 97 patch 156 97 patch 159 97 patch 164 97 patch 170 97 patch 171 97 patch 128 96 patch 129 96 patch 137 96 patch 142 96 patch 143 96 patch 144 96 patch 145 96 patch 146 96 patch 156 96 patch 157 96 patch 164 96 patch 128 95 patch 129 95 patch 130 95 patch 144 95 patch 146 95 patch 158 95 patch 129 94 patch 130 94 patch 134 94 patch 138 94 patch 157 94 patch 130 93 patch 133 93 patch 148 93 patch 130 92 patch 133 92 patch 139 92 patch 157 92 patch 139 91 patch 139 90 patch 151 90 patch 159 90 patch 159 89 patch 152 88 patch 66 77 patch 67 76 patch 67 75 patch 68 75 patch 66 74 patch 67 74 patch 71 74 patch 97 74 patch 98 74 patch 99 74 patch 116 74 patch 117 74 patch 118 74 patch 97 73 patch 98 73 patch 101 73 patch 102 73 patch 103 73 patch 116 73 patch 117 73 patch 119 73 patch 66 72 patch 71 72 patch 72 72 patch 73 72 patch 90 72 patch 95 72 patch 96 72 patch 97 72 patch 103 72 patch 107 72 patch 108 72 patch 112 72 patch 113 72 patch 114 72 patch 115 72 patch 116 72 patch 119 72 patch 120 72 patch 65 71 patch 66 71 patch 73 71 patch 91 71 patch 92 71 patch 97 71 patch 98 71 patch 103 71 patch 104 71 patch 106 71 patch 108 71 patch 109 71 patch 112 71 patch 113 71 patch 120 71 patch 122 71 patch 63 70 patch 64 70 patch 65 70 patch 66 70 patch 74 70 patch 75 70 patch 76 70 patch 91 70 patch 96 70 patch 98 70 patch 103 70 patch 104 70 patch 105 70 patch 106 70 patch 109 70 patch 112 70 patch 113 70 patch 121 70 patch 122 70 patch 63 69 patch 72 69 patch 75 69 patch 76 69 patch 95 69 patch 96 69 patch 97 69 patch 98 69 patch 99 69 patch 102 69 patch 103 69 patch 104 69 patch 105 69 patch 106 69 patch 109 69 patch 110 69 patch 111 69 patch 112 69 patch 113 69 patch 123 69 patch 63 68 patch 64 68 patch 73 68 patch 76 68 patch 91 68 patch 97 68 patch 99 68 patch 104 68 patch 105 68 patch 106 68 patch 110 68 patch 111 68 patch 112 68 patch 113 68 patch 124 68 patch 64 67 patch 65 67 patch 66 67 patch 67 67 patch 70 67 patch 73 67 patch 76 67 patch 91 67 patch 94 67 patch 95 67 patch 98 67 patch 104 67 patch 105 67 patch 110 67 patch 112 67 patch 113 67 patch 114 67 patch 115 67 patch 125 67 patch 69 66 patch 70 66 patch 73 66 patch 74 66 patch 77 66 patch 78 66 patch 98 66 patch 112 66 patch 113 66 patch 114 66 patch 115 66 patch 124 66 patch 125 66 patch 73 65 patch 74 65 patch 78 65 patch 97 65 patch 113 65 patch 114 65 patch 115 65 patch 116 65 patch 78 64 patch 97 64 patch 113 64 patch 114 64 patch 115 64 patch 116 64 patch 124 64 patch 72 63 patch 73 63 patch 94 63 patch 95 63 patch 96 63 patch 127 63 patch 128 63 patch 74 62 patch 94 62 patch 95 62 patch 96 62 patch 113 62 patch 114 62 patch 116 62 patch 126 62 patch 127 62 patch 75 61 patch 76 61 patch 94 61 patch 112 61 patch 113 61 patch 75 60 patch 93 60 patch 94 60 patch 112 60 patch 113 60 patch 119 60 patch 73 59 patch 93 59 patch 113 59 patch 118 59 patch 119 59 patch 74 58 patch 93 58 patch 114 58 patch 120 58 patch 74 57 patch 75 57 patch 93 57 patch 101 57 patch 102 57 patch 114 57 patch 73 56 patch 74 56 patch 75 56 patch 101 56 patch 102 56 patch 103 56 patch 114 56 patch 115 56 patch 74 55 patch 75 55 patch 79 55 patch 81 55 patch 100 55 patch 102 55 patch 103 55 patch 74 54 patch 77 54 patch 78 54 patch 79 54 patch 94 54 patch 97 54 patch 100 54 patch 99 53 patch 104 53 patch 105 53 patch 116 53 patch 78 52 patch 79 52 patch 105 52 patch 75 51 patch 76 51 patch 77 51 patch 78 51 patch 79 51 patch 105 51 patch 77 50 patch 78 50 patch 81 50 patch 106 50 patch 110 50 patch 112 50 patch 113 50 patch 114 50 patch 110 49 patch 111 49 patch 112 49 patch 105 48 patch 107 48 patch 110 48 patch 111 48 patch 112 48 patch 113 48 patch 113 47 patch 105 46 patch 112 46 patch 113 46 patch 108 44 patch 20 40 patch 20 39 patch 21 39 patch 20 38 patch 18 37 patch 19 37 patch 20 37 patch 22 37 patch 23 37 patch 24 37 patch 15 36 patch 16 36 patch 21 36 patch 22 36 patch 23 36 patch 13 35 patch 14 35 patch 15 35 patch 72 33 patch 71 32 patch 72 32 patch 73 32 patch 71 31 patch 72 31 patch 73 31 patch 74 31 patch 71 30 patch 73 30 patch 74 30 patch 72 29 patch 74 29 patch 75 29 patch 30 28 patch 72 28 patch 74 28 patch 75 28 patch 30 27 patch 31 27 patch 32 26 patch 34 22 patch 35 22 patch 36 22 patch 34 21 patch 35 21 patch 37 21 patch 37 20 patch 35 18 patch 36 17 patch 37 17 patch 50 17 patch 51 17 patch 36 16 patch 38 16 patch 44 16 patch 49 16 patch 52 16 patch 36 15 patch 37 15 patch 45 15 patch 38 14 patch 37 12 patch 37 11)  [set pcolor 45]
+  ask (patch-set patch 130 228 patch 164 205 patch 155 204 patch 158 204 patch 164 204 patch 166 204 patch 155 203 patch 164 203 patch 165 203 patch 166 203 patch 155 202 patch 156 202 patch 166 202 patch 164 201 patch 165 201 patch 171 200 patch 179 198 patch 117 197 patch 118 197 patch 179 197 patch 98 196 patch 99 196 patch 116 196 patch 117 196 patch 118 196 patch 119 196 patch 178 196 patch 179 196 patch 180 196 patch 184 196 patch 185 196 patch 116 195 patch 117 195 patch 118 195 patch 178 195 patch 184 195 patch 117 194 patch 118 194 patch 178 194 patch 179 194 patch 180 194 patch 182 194 patch 183 194 patch 117 193 patch 118 193 patch 176 193 patch 180 193 patch 181 193 patch 182 193 patch 118 192 patch 119 192 patch 187 192 patch 188 192 patch 118 191 patch 119 191 patch 91 190 patch 118 190 patch 119 190 patch 181 190 patch 182 190 patch 118 189 patch 119 189 patch 124 189 patch 97 188 patch 115 188 patch 116 188 patch 178 188 patch 96 187 patch 97 187 patch 110 187 patch 111 187 patch 114 187 patch 115 187 patch 116 187 patch 121 187 patch 122 187 patch 125 187 patch 98 186 patch 108 186 patch 109 186 patch 110 186 patch 111 186 patch 112 186 patch 113 186 patch 125 186 patch 98 185 patch 108 185 patch 109 185 patch 110 185 patch 111 185 patch 112 185 patch 98 184 patch 110 184 patch 111 184 patch 112 184 patch 112 183 patch 94 182 patch 112 182 patch 95 181 patch 96 181 patch 113 181 patch 114 181 patch 126 181 patch 95 180 patch 112 180 patch 113 180 patch 114 180 patch 115 180 patch 127 180 patch 128 180 patch 92 179 patch 93 179 patch 94 179 patch 112 179 patch 113 179 patch 115 179 patch 94 178 patch 96 178 patch 113 178 patch 88 177 patch 94 177 patch 88 176 patch 91 176 patch 92 176 patch 93 176 patch 94 176 patch 88 175 patch 89 175 patch 90 175 patch 91 175 patch 92 175 patch 93 175 patch 86 174 patch 90 174 patch 92 174 patch 93 174 patch 91 173 patch 94 173 patch 91 172 patch 94 172 patch 95 171 patch 121 171 patch 95 170 patch 96 170 patch 121 170 patch 122 170 patch 123 170 patch 122 169 patch 123 169 patch 123 168 patch 124 168 patch 123 167 patch 118 165 patch 129 164 patch 130 164 patch 131 163 patch 120 162 patch 121 162 patch 120 161 patch 121 161 patch 119 154 patch 120 154 patch 119 153 patch 120 153 patch 108 141 patch 150 141 patch 151 141 patch 167 141 patch 108 140 patch 109 140 patch 154 140 patch 155 140 patch 165 140 patch 167 140 patch 156 139 patch 164 139 patch 165 139 patch 155 138 patch 164 138 patch 165 138 patch 166 138 patch 155 137 patch 165 137 patch 169 137 patch 155 136 patch 161 136 patch 162 136 patch 155 135 patch 154 134 patch 155 134 patch 168 134 patch 154 133 patch 155 133 patch 168 133 patch 169 133 patch 154 132 patch 155 132 patch 159 132 patch 160 132 patch 168 132 patch 169 132 patch 173 132 patch 174 132 patch 155 131 patch 157 131 patch 162 131 patch 168 131 patch 155 130 patch 175 130 patch 174 129 patch 175 129 patch 176 129 patch 177 129 patch 161 128 patch 162 128 patch 171 128 patch 174 128 patch 178 128 patch 148 127 patch 149 127 patch 160 127 patch 163 127 patch 164 127 patch 168 127 patch 170 127 patch 172 127 patch 173 127 patch 174 127 patch 147 126 patch 148 126 patch 149 126 patch 150 126 patch 161 126 patch 161 125 patch 168 125 patch 149 124 patch 150 124 patch 168 124 patch 169 124 patch 171 124 patch 149 123 patch 159 123 patch 181 123 patch 150 122 patch 166 122 patch 179 122 patch 150 121 patch 179 121 patch 184 121 patch 150 120 patch 157 120 patch 167 120 patch 180 120 patch 150 119 patch 151 119 patch 160 119 patch 166 119 patch 180 119 patch 181 119 patch 182 119 patch 150 118 patch 151 118 patch 152 118 patch 153 118 patch 159 118 patch 160 118 patch 165 118 patch 166 118 patch 148 117 patch 149 117 patch 150 117 patch 152 117 patch 153 117 patch 159 117 patch 164 117 patch 150 116 patch 157 116 patch 159 116 patch 162 116 patch 173 116 patch 176 116 patch 177 116 patch 178 116 patch 150 115 patch 151 115 patch 152 115 patch 156 115 patch 162 115 patch 168 115 patch 180 115 patch 150 114 patch 151 114 patch 152 114 patch 155 114 patch 157 114 patch 167 114 patch 168 114 patch 178 114 patch 179 114 patch 150 113 patch 151 113 patch 153 113 patch 167 113 patch 168 113 patch 169 113 patch 150 112 patch 167 112 patch 168 112 patch 169 112 patch 137 111 patch 154 111 patch 161 111 patch 169 111 patch 151 110 patch 154 110 patch 133 109 patch 145 109 patch 148 109 patch 149 109 patch 150 109 patch 151 109 patch 152 109 patch 153 109 patch 170 109 patch 134 108 patch 135 108 patch 137 108 patch 145 108 patch 146 108 patch 147 108 patch 148 108 patch 149 108 patch 150 108 patch 151 108 patch 161 108 patch 162 108 patch 168 108 patch 171 108 patch 133 107 patch 135 107 patch 136 107 patch 137 107 patch 142 107 patch 143 107 patch 144 107 patch 145 107 patch 146 107 patch 147 107 patch 148 107 patch 149 107 patch 150 107 patch 151 107 patch 161 107 patch 162 107 patch 164 107 patch 169 107 patch 134 106 patch 136 106 patch 137 106 patch 138 106 patch 139 106 patch 140 106 patch 141 106 patch 142 106 patch 143 106 patch 144 106 patch 145 106 patch 146 106 patch 149 106 patch 151 106 patch 161 106 patch 162 106 patch 169 106 patch 133 105 patch 136 105 patch 137 105 patch 138 105 patch 139 105 patch 140 105 patch 141 105 patch 142 105 patch 143 105 patch 144 105 patch 145 105 patch 146 105 patch 147 105 patch 148 105 patch 149 105 patch 150 105 patch 151 105 patch 166 105 patch 167 105 patch 136 104 patch 137 104 patch 138 104 patch 139 104 patch 140 104 patch 141 104 patch 142 104 patch 143 104 patch 144 104 patch 145 104 patch 146 104 patch 147 104 patch 148 104 patch 149 104 patch 150 104 patch 151 104 patch 160 104 patch 161 104 patch 166 104 patch 167 104 patch 136 103 patch 137 103 patch 138 103 patch 142 103 patch 143 103 patch 144 103 patch 145 103 patch 146 103 patch 147 103 patch 148 103 patch 149 103 patch 150 103 patch 153 103 patch 158 103 patch 160 103 patch 161 103 patch 166 103 patch 171 103 patch 136 102 patch 137 102 patch 143 102 patch 148 102 patch 149 102 patch 150 102 patch 153 102 patch 158 102 patch 159 102 patch 160 102 patch 161 102 patch 162 102 patch 171 102 patch 131 101 patch 132 101 patch 150 101 patch 152 101 patch 153 101 patch 155 101 patch 156 101 patch 158 101 patch 159 101 patch 160 101 patch 161 101 patch 133 100 patch 149 100 patch 150 100 patch 151 100 patch 153 100 patch 154 100 patch 155 100 patch 156 100 patch 159 100 patch 160 100 patch 132 99 patch 149 99 patch 150 99 patch 156 99 patch 159 99 patch 160 99 patch 132 98 patch 133 98 patch 136 98 patch 149 98 patch 159 98 patch 160 98 patch 160 97 patch 163 96 patch 108 69 patch 102 68 patch 103 68 patch 108 68 patch 109 68 patch 103 67 patch 106 67 patch 109 67 patch 100 66 patch 101 66 patch 102 66 patch 103 66 patch 98 65 patch 99 65 patch 103 65 patch 109 65 patch 110 65 patch 98 64 patch 99 64 patch 104 64 patch 105 64 patch 107 64 patch 108 64 patch 109 64 patch 110 64 patch 97 63 patch 98 63 patch 99 63 patch 100 63 patch 103 63 patch 104 63 patch 105 63 patch 106 63 patch 107 63 patch 108 63 patch 103 62 patch 105 62 patch 106 62 patch 107 62 patch 96 61 patch 98 61 patch 99 61 patch 101 61 patch 102 61 patch 103 61 patch 105 61 patch 106 61 patch 111 61 patch 95 60 patch 96 60 patch 97 60 patch 98 60 patch 99 60 patch 100 60 patch 102 60 patch 105 60 patch 106 60 patch 96 59 patch 106 58 patch 107 58 patch 108 58 patch 73 29 patch 0 249) [set pcolor 0]
+end]]></code>
+  <widgets>
+    <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="0" height="1254" showTickCounter="true" patchSize="5.0" fontSize="10" wrappingAllowedY="true" width="1254" tickCounterLabel="ticks" maxPycor="249" updateMode="0" maxPxcor="249" minPxcor="0"></view>
+    <button x="1730" y="40" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="60" display="Clear all">clear-all</button>
+    <button x="1635" y="40" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="90" display="Setup World">build_world
+</button>
+    <note x="1635" y="10" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">World Setup
+</note>
+    <input x="1635" multiline="false" y="120" height="60" variable="rat_count" type="number" width="250">2000.0</input>
+    <button x="1635" y="245" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="111" display="Setup Rats / Birds">setup</button>
+    <slider x="1635" step="1" y="185" max="100" width="250" display="birdcount" height="50" min="0" direction="Horizontal" default="100.0" variable="birdcount"></slider>
+    <button x="1750" y="245" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="76" display="Kill Agents">ask rats [die]
+ask nests [die]
+ask eggs [die]</button>
+    <note x="1635" y="90" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Agent setup
+</note>
+    <note x="1635" y="295" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Agent parameters</note>
+    <slider x="1635" step="1" y="325" max="100" width="250" display="ratstam" height="50" min="0" direction="Horizontal" default="15.0" variable="ratstam"></slider>
+    <slider x="1635" step="1" y="385" max="15" width="250" display="mortality" height="50" min="1" direction="Horizontal" default="4.0" variable="mortality"></slider>
+    <button x="1640" y="485" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="56" display="Run">runsim</button>
+    <input x="1705" multiline="false" y="475" height="60" variable="yearnum" type="number" width="100">3.0</input>
+    <note x="1640" y="450" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Run simulation</note>
+    <note x="1690" y="330" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">(how far rats can swim)</note>
+    <note x="1695" y="390" backgroundDark="0" fontSize="12" width="150" markdown="false" height="25" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">(Rat death chance / 100)</note>
+    <plot x="50" autoPlotX="true" yMax="10.0" autoPlotY="true" y="35" xMin="0.0" height="220" legend="false" xMax="10.0" yMin="0.0" width="305" display="rats">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count rats</update>
+      </pen>
+    </plot>
+    <monitor x="50" precision="1" y="260" height="60" fontSize="11" width="100" display="Rat density">count rats / count patches with [ any? rats-here ]</monitor>
+    <monitor x="155" precision="0" y="260" height="60" fontSize="11" width="100" display="Total rat count">count rats</monitor>
+    <plot x="50" autoPlotX="true" yMax="10.0" autoPlotY="true" y="340" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" display="Nests">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count nests</update>
+      </pen>
+    </plot>
+    <plot x="50" autoPlotX="true" yMax="10.0" autoPlotY="true" y="525" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" display="Eggs">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count eggs</update>
+      </pen>
+    </plot>
+  </widgets>
+  <info><![CDATA[## Setup
+
+Use 'filename' and 'directory' to set the working directory and give the name for the base map image.
+
+import world will load in the image. Checkworld will then convert all the tiles from colours to habitats 
+
+ratcount and birdcount is how many rats you spawn on setup. rats max out at 2700 (fill every vegetation/urban tile with rats)
+
+ratstam is how far in metres rats swim before drowning (1 tile = 100 m x 100 m, rats can swim about a mile = 16 tiles)
+
+mortality is rat mortality, a chance / 100 of dying per day. >7% wipes them out. Note rats will start automatically dying off at a certain density to prevent the model getting overloaded.
+
+yearnum is number of years the model runs for
+
+ratskill turns off the rats killing birds.
+
+
+
+
+
+]]></info>
+  <turtleShapes>
+    <shape name="default" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="5"></point>
+        <point x="40" y="250"></point>
+        <point x="150" y="205"></point>
+        <point x="260" y="250"></point>
+      </polygon>
+    </shape>
+    <shape name="airplane" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="0"></point>
+        <point x="135" y="15"></point>
+        <point x="120" y="60"></point>
+        <point x="120" y="105"></point>
+        <point x="15" y="165"></point>
+        <point x="15" y="195"></point>
+        <point x="120" y="180"></point>
+        <point x="135" y="240"></point>
+        <point x="105" y="270"></point>
+        <point x="120" y="285"></point>
+        <point x="150" y="270"></point>
+        <point x="180" y="285"></point>
+        <point x="210" y="270"></point>
+        <point x="165" y="240"></point>
+        <point x="180" y="180"></point>
+        <point x="285" y="195"></point>
+        <point x="285" y="165"></point>
+        <point x="180" y="105"></point>
+        <point x="180" y="60"></point>
+        <point x="165" y="15"></point>
+      </polygon>
+    </shape>
+    <shape name="arrow" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="0"></point>
+        <point x="0" y="150"></point>
+        <point x="105" y="150"></point>
+        <point x="105" y="293"></point>
+        <point x="195" y="293"></point>
+        <point x="195" y="150"></point>
+        <point x="300" y="150"></point>
+      </polygon>
+    </shape>
+    <shape name="box" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="285"></point>
+        <point x="285" y="225"></point>
+        <point x="285" y="75"></point>
+        <point x="150" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="135"></point>
+        <point x="15" y="75"></point>
+        <point x="150" y="15"></point>
+        <point x="285" y="75"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="15" y="75"></point>
+        <point x="15" y="225"></point>
+        <point x="150" y="285"></point>
+        <point x="150" y="135"></point>
+      </polygon>
+      <line endX="150" startY="285" marked="false" color="255" endY="135" startX="150"></line>
+      <line endX="15" startY="135" marked="false" color="255" endY="75" startX="150"></line>
+      <line endX="285" startY="135" marked="false" color="255" endY="75" startX="150"></line>
+    </shape>
+    <shape name="bug" rotatable="true" editableColorIndex="0">
+      <circle x="96" y="182" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="110" y="127" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <circle x="110" y="75" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <line endX="80" startY="100" marked="true" color="-1920102913" endY="30" startX="150"></line>
+      <line endX="220" startY="100" marked="true" color="-1920102913" endY="30" startX="150"></line>
+    </shape>
+    <shape name="butterfly" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="165"></point>
+        <point x="209" y="199"></point>
+        <point x="225" y="225"></point>
+        <point x="225" y="255"></point>
+        <point x="195" y="270"></point>
+        <point x="165" y="255"></point>
+        <point x="150" y="240"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="165"></point>
+        <point x="89" y="198"></point>
+        <point x="75" y="225"></point>
+        <point x="75" y="255"></point>
+        <point x="105" y="270"></point>
+        <point x="135" y="255"></point>
+        <point x="150" y="240"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="139" y="148"></point>
+        <point x="100" y="105"></point>
+        <point x="55" y="90"></point>
+        <point x="25" y="90"></point>
+        <point x="10" y="105"></point>
+        <point x="10" y="135"></point>
+        <point x="25" y="180"></point>
+        <point x="40" y="195"></point>
+        <point x="85" y="194"></point>
+        <point x="139" y="163"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="162" y="150"></point>
+        <point x="200" y="105"></point>
+        <point x="245" y="90"></point>
+        <point x="275" y="90"></point>
+        <point x="290" y="105"></point>
+        <point x="290" y="135"></point>
+        <point x="275" y="180"></point>
+        <point x="260" y="195"></point>
+        <point x="215" y="195"></point>
+        <point x="162" y="165"></point>
+      </polygon>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="255"></point>
+        <point x="135" y="225"></point>
+        <point x="120" y="150"></point>
+        <point x="135" y="120"></point>
+        <point x="150" y="105"></point>
+        <point x="165" y="120"></point>
+        <point x="180" y="150"></point>
+        <point x="165" y="225"></point>
+      </polygon>
+      <circle x="135" y="90" marked="false" color="255" diameter="30" filled="true"></circle>
+      <line endX="195" startY="105" marked="false" color="255" endY="60" startX="150"></line>
+      <line endX="105" startY="105" marked="false" color="255" endY="60" startX="150"></line>
+    </shape>
+    <shape name="car" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="300" y="180"></point>
+        <point x="279" y="164"></point>
+        <point x="261" y="144"></point>
+        <point x="240" y="135"></point>
+        <point x="226" y="132"></point>
+        <point x="213" y="106"></point>
+        <point x="203" y="84"></point>
+        <point x="185" y="63"></point>
+        <point x="159" y="50"></point>
+        <point x="135" y="50"></point>
+        <point x="75" y="60"></point>
+        <point x="0" y="150"></point>
+        <point x="0" y="165"></point>
+        <point x="0" y="225"></point>
+        <point x="300" y="225"></point>
+        <point x="300" y="180"></point>
+      </polygon>
+      <circle x="180" y="180" marked="false" color="255" diameter="90" filled="true"></circle>
+      <circle x="30" y="180" marked="false" color="255" diameter="90" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="162" y="80"></point>
+        <point x="132" y="78"></point>
+        <point x="134" y="135"></point>
+        <point x="209" y="135"></point>
+        <point x="194" y="105"></point>
+        <point x="189" y="96"></point>
+        <point x="180" y="89"></point>
+      </polygon>
+      <circle x="47" y="195" marked="true" color="-1920102913" diameter="58" filled="true"></circle>
+      <circle x="195" y="195" marked="true" color="-1920102913" diameter="58" filled="true"></circle>
+    </shape>
+    <shape name="circle" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+    </shape>
+    <shape name="circle 2" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+    </shape>
+    <shape name="cow" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="200" y="193"></point>
+        <point x="197" y="249"></point>
+        <point x="179" y="249"></point>
+        <point x="177" y="196"></point>
+        <point x="166" y="187"></point>
+        <point x="140" y="189"></point>
+        <point x="93" y="191"></point>
+        <point x="78" y="179"></point>
+        <point x="72" y="211"></point>
+        <point x="49" y="209"></point>
+        <point x="48" y="181"></point>
+        <point x="37" y="149"></point>
+        <point x="25" y="120"></point>
+        <point x="25" y="89"></point>
+        <point x="45" y="72"></point>
+        <point x="103" y="84"></point>
+        <point x="179" y="75"></point>
+        <point x="198" y="76"></point>
+        <point x="252" y="64"></point>
+        <point x="272" y="81"></point>
+        <point x="293" y="103"></point>
+        <point x="285" y="121"></point>
+        <point x="255" y="121"></point>
+        <point x="242" y="118"></point>
+        <point x="224" y="167"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="73" y="210"></point>
+        <point x="86" y="251"></point>
+        <point x="62" y="249"></point>
+        <point x="48" y="208"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="25" y="114"></point>
+        <point x="16" y="195"></point>
+        <point x="9" y="204"></point>
+        <point x="23" y="213"></point>
+        <point x="25" y="200"></point>
+        <point x="39" y="123"></point>
+      </polygon>
+    </shape>
+    <shape name="cylinder" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+    </shape>
+    <shape name="dot" rotatable="false" editableColorIndex="0">
+      <circle x="90" y="90" marked="true" color="-1920102913" diameter="120" filled="true"></circle>
+    </shape>
+    <shape name="face happy" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="8" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="255"></point>
+        <point x="90" y="239"></point>
+        <point x="62" y="213"></point>
+        <point x="47" y="191"></point>
+        <point x="67" y="179"></point>
+        <point x="90" y="203"></point>
+        <point x="109" y="218"></point>
+        <point x="150" y="225"></point>
+        <point x="192" y="218"></point>
+        <point x="210" y="203"></point>
+        <point x="227" y="181"></point>
+        <point x="251" y="194"></point>
+        <point x="236" y="217"></point>
+        <point x="212" y="240"></point>
+      </polygon>
+    </shape>
+    <shape name="face neutral" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="7" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <rectangle endX="240" startY="195" marked="false" color="255" endY="225" startX="60" filled="true"></rectangle>
+    </shape>
+    <shape name="face sad" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="8" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="168"></point>
+        <point x="90" y="184"></point>
+        <point x="62" y="210"></point>
+        <point x="47" y="232"></point>
+        <point x="67" y="244"></point>
+        <point x="90" y="220"></point>
+        <point x="109" y="205"></point>
+        <point x="150" y="198"></point>
+        <point x="192" y="205"></point>
+        <point x="210" y="220"></point>
+        <point x="227" y="242"></point>
+        <point x="251" y="229"></point>
+        <point x="236" y="206"></point>
+        <point x="212" y="183"></point>
+      </polygon>
+    </shape>
+    <shape name="fish" rotatable="false" editableColorIndex="0">
+      <polygon color="-1" filled="true" marked="false">
+        <point x="44" y="131"></point>
+        <point x="21" y="87"></point>
+        <point x="15" y="86"></point>
+        <point x="0" y="120"></point>
+        <point x="15" y="150"></point>
+        <point x="0" y="180"></point>
+        <point x="13" y="214"></point>
+        <point x="20" y="212"></point>
+        <point x="45" y="166"></point>
+      </polygon>
+      <polygon color="-1" filled="true" marked="false">
+        <point x="135" y="195"></point>
+        <point x="119" y="235"></point>
+        <point x="95" y="218"></point>
+        <point x="76" y="210"></point>
+        <point x="46" y="204"></point>
+        <point x="60" y="165"></point>
+      </polygon>
+      <polygon color="-1" filled="true" marked="false">
+        <point x="75" y="45"></point>
+        <point x="83" y="77"></point>
+        <point x="71" y="103"></point>
+        <point x="86" y="114"></point>
+        <point x="166" y="78"></point>
+        <point x="135" y="60"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="30" y="136"></point>
+        <point x="151" y="77"></point>
+        <point x="226" y="81"></point>
+        <point x="280" y="119"></point>
+        <point x="292" y="146"></point>
+        <point x="292" y="160"></point>
+        <point x="287" y="170"></point>
+        <point x="270" y="195"></point>
+        <point x="195" y="210"></point>
+        <point x="151" y="212"></point>
+        <point x="30" y="166"></point>
+      </polygon>
+      <circle x="215" y="106" marked="false" color="255" diameter="30" filled="true"></circle>
+    </shape>
+    <shape name="flag" rotatable="false" editableColorIndex="0">
+      <rectangle endX="75" startY="15" marked="true" color="-1920102913" endY="300" startX="60" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="90" y="150"></point>
+        <point x="270" y="90"></point>
+        <point x="90" y="30"></point>
+      </polygon>
+      <line endX="90" startY="135" marked="true" color="-1920102913" endY="135" startX="75"></line>
+      <line endX="90" startY="45" marked="true" color="-1920102913" endY="45" startX="75"></line>
+    </shape>
+    <shape name="flower" rotatable="false" editableColorIndex="0">
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="135" y="120"></point>
+        <point x="165" y="165"></point>
+        <point x="180" y="210"></point>
+        <point x="180" y="240"></point>
+        <point x="150" y="300"></point>
+        <point x="165" y="300"></point>
+        <point x="195" y="240"></point>
+        <point x="195" y="195"></point>
+        <point x="165" y="135"></point>
+      </polygon>
+      <circle x="85" y="132" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="130" y="147" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="192" y="85" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="85" y="40" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="177" y="40" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="177" y="132" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="70" y="85" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="130" y="25" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="96" y="51" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="113" y="68" marked="false" color="255" diameter="74" filled="true"></circle>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="189" y="233"></point>
+        <point x="219" y="188"></point>
+        <point x="249" y="173"></point>
+        <point x="279" y="188"></point>
+        <point x="234" y="218"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="180" y="255"></point>
+        <point x="150" y="210"></point>
+        <point x="105" y="210"></point>
+        <point x="75" y="240"></point>
+        <point x="135" y="240"></point>
+      </polygon>
+    </shape>
+    <shape name="house" rotatable="false" editableColorIndex="0">
+      <rectangle endX="255" startY="120" marked="true" color="-1920102913" endY="285" startX="45" filled="true"></rectangle>
+      <rectangle endX="180" startY="210" marked="false" color="255" endY="285" startX="120" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="15" y="120"></point>
+        <point x="150" y="15"></point>
+        <point x="285" y="120"></point>
+      </polygon>
+      <line endX="270" startY="120" marked="false" color="255" endY="120" startX="30"></line>
+    </shape>
+    <shape name="leaf" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="210"></point>
+        <point x="135" y="195"></point>
+        <point x="120" y="210"></point>
+        <point x="60" y="210"></point>
+        <point x="30" y="195"></point>
+        <point x="60" y="180"></point>
+        <point x="60" y="165"></point>
+        <point x="15" y="135"></point>
+        <point x="30" y="120"></point>
+        <point x="15" y="105"></point>
+        <point x="40" y="104"></point>
+        <point x="45" y="90"></point>
+        <point x="60" y="90"></point>
+        <point x="90" y="105"></point>
+        <point x="105" y="120"></point>
+        <point x="120" y="120"></point>
+        <point x="105" y="60"></point>
+        <point x="120" y="60"></point>
+        <point x="135" y="30"></point>
+        <point x="150" y="15"></point>
+        <point x="165" y="30"></point>
+        <point x="180" y="60"></point>
+        <point x="195" y="60"></point>
+        <point x="180" y="120"></point>
+        <point x="195" y="120"></point>
+        <point x="210" y="105"></point>
+        <point x="240" y="90"></point>
+        <point x="255" y="90"></point>
+        <point x="263" y="104"></point>
+        <point x="285" y="105"></point>
+        <point x="270" y="120"></point>
+        <point x="285" y="135"></point>
+        <point x="240" y="165"></point>
+        <point x="240" y="180"></point>
+        <point x="270" y="195"></point>
+        <point x="240" y="210"></point>
+        <point x="180" y="210"></point>
+        <point x="165" y="195"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="195"></point>
+        <point x="135" y="240"></point>
+        <point x="120" y="255"></point>
+        <point x="105" y="255"></point>
+        <point x="105" y="285"></point>
+        <point x="135" y="285"></point>
+        <point x="165" y="240"></point>
+        <point x="165" y="195"></point>
+      </polygon>
+    </shape>
+    <shape name="line" rotatable="true" editableColorIndex="0">
+      <line endX="150" startY="0" marked="true" color="-1920102913" endY="300" startX="150"></line>
+    </shape>
+    <shape name="line half" rotatable="true" editableColorIndex="0">
+      <line endX="150" startY="0" marked="true" color="-1920102913" endY="150" startX="150"></line>
+    </shape>
+    <shape name="pentagon" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="15"></point>
+        <point x="15" y="120"></point>
+        <point x="60" y="285"></point>
+        <point x="240" y="285"></point>
+        <point x="285" y="120"></point>
+      </polygon>
+    </shape>
+    <shape name="person" rotatable="false" editableColorIndex="0">
+      <circle x="110" y="5" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="105" y="90"></point>
+        <point x="120" y="195"></point>
+        <point x="90" y="285"></point>
+        <point x="105" y="300"></point>
+        <point x="135" y="300"></point>
+        <point x="150" y="225"></point>
+        <point x="165" y="300"></point>
+        <point x="195" y="300"></point>
+        <point x="210" y="285"></point>
+        <point x="180" y="195"></point>
+        <point x="195" y="90"></point>
+      </polygon>
+      <rectangle endX="172" startY="79" marked="true" color="-1920102913" endY="94" startX="127" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="195" y="90"></point>
+        <point x="240" y="150"></point>
+        <point x="225" y="180"></point>
+        <point x="165" y="105"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="105" y="90"></point>
+        <point x="60" y="150"></point>
+        <point x="75" y="180"></point>
+        <point x="135" y="105"></point>
+      </polygon>
+    </shape>
+    <shape name="plant" rotatable="false" editableColorIndex="0">
+      <rectangle endX="165" startY="90" marked="true" color="-1920102913" endY="300" startX="135" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="255"></point>
+        <point x="90" y="210"></point>
+        <point x="45" y="195"></point>
+        <point x="75" y="255"></point>
+        <point x="135" y="285"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="255"></point>
+        <point x="210" y="210"></point>
+        <point x="255" y="195"></point>
+        <point x="225" y="255"></point>
+        <point x="165" y="285"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="180"></point>
+        <point x="90" y="135"></point>
+        <point x="45" y="120"></point>
+        <point x="75" y="180"></point>
+        <point x="135" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="180"></point>
+        <point x="165" y="210"></point>
+        <point x="225" y="180"></point>
+        <point x="255" y="120"></point>
+        <point x="210" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="105"></point>
+        <point x="90" y="60"></point>
+        <point x="45" y="45"></point>
+        <point x="75" y="105"></point>
+        <point x="135" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="105"></point>
+        <point x="165" y="135"></point>
+        <point x="225" y="105"></point>
+        <point x="255" y="45"></point>
+        <point x="210" y="60"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="90"></point>
+        <point x="120" y="45"></point>
+        <point x="150" y="15"></point>
+        <point x="180" y="45"></point>
+        <point x="165" y="90"></point>
+      </polygon>
+    </shape>
+    <shape name="sheep" rotatable="false" editableColorIndex="15">
+      <circle x="203" y="65" marked="true" color="-1" diameter="88" filled="true"></circle>
+      <circle x="70" y="65" marked="true" color="-1" diameter="162" filled="true"></circle>
+      <circle x="150" y="105" marked="true" color="-1" diameter="120" filled="true"></circle>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="218" y="120"></point>
+        <point x="240" y="165"></point>
+        <point x="255" y="165"></point>
+        <point x="278" y="120"></point>
+      </polygon>
+      <circle x="214" y="72" marked="false" color="-1920102913" diameter="67" filled="true"></circle>
+      <rectangle endX="179" startY="223" marked="true" color="-1" endY="298" startX="164" filled="true"></rectangle>
+      <polygon color="-1" filled="true" marked="true">
+        <point x="45" y="285"></point>
+        <point x="30" y="285"></point>
+        <point x="30" y="240"></point>
+        <point x="15" y="195"></point>
+        <point x="45" y="210"></point>
+      </polygon>
+      <circle x="3" y="83" marked="true" color="-1" diameter="150" filled="true"></circle>
+      <rectangle endX="80" startY="221" marked="true" color="-1" endY="296" startX="65" filled="true"></rectangle>
+      <polygon color="-1" filled="true" marked="true">
+        <point x="195" y="285"></point>
+        <point x="210" y="285"></point>
+        <point x="210" y="240"></point>
+        <point x="240" y="210"></point>
+        <point x="195" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="276" y="85"></point>
+        <point x="285" y="105"></point>
+        <point x="302" y="99"></point>
+        <point x="294" y="83"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="219" y="85"></point>
+        <point x="210" y="105"></point>
+        <point x="193" y="99"></point>
+        <point x="201" y="83"></point>
+      </polygon>
+    </shape>
+    <shape name="square" rotatable="false" editableColorIndex="0">
+      <rectangle endX="270" startY="30" marked="true" color="-1920102913" endY="270" startX="30" filled="true"></rectangle>
+    </shape>
+    <shape name="square 2" rotatable="false" editableColorIndex="0">
+      <rectangle endX="270" startY="30" marked="true" color="-1920102913" endY="270" startX="30" filled="true"></rectangle>
+      <rectangle endX="240" startY="60" marked="false" color="255" endY="240" startX="60" filled="true"></rectangle>
+    </shape>
+    <shape name="star" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="151" y="1"></point>
+        <point x="185" y="108"></point>
+        <point x="298" y="108"></point>
+        <point x="207" y="175"></point>
+        <point x="242" y="282"></point>
+        <point x="151" y="216"></point>
+        <point x="59" y="282"></point>
+        <point x="94" y="175"></point>
+        <point x="3" y="108"></point>
+        <point x="116" y="108"></point>
+      </polygon>
+    </shape>
+    <shape name="target" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+      <circle x="60" y="60" marked="true" color="-1920102913" diameter="180" filled="true"></circle>
+      <circle x="90" y="90" marked="false" color="255" diameter="120" filled="true"></circle>
+      <circle x="120" y="120" marked="true" color="-1920102913" diameter="60" filled="true"></circle>
+    </shape>
+    <shape name="tree" rotatable="false" editableColorIndex="0">
+      <circle x="118" y="3" marked="true" color="-1920102913" diameter="94" filled="true"></circle>
+      <rectangle endX="180" startY="195" marked="false" color="-1653716737" endY="300" startX="120" filled="true"></rectangle>
+      <circle x="65" y="21" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="116" y="41" marked="true" color="-1920102913" diameter="127" filled="true"></circle>
+      <circle x="45" y="90" marked="true" color="-1920102913" diameter="120" filled="true"></circle>
+      <circle x="104" y="74" marked="true" color="-1920102913" diameter="152" filled="true"></circle>
+    </shape>
+    <shape name="triangle" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="30"></point>
+        <point x="15" y="255"></point>
+        <point x="285" y="255"></point>
+      </polygon>
+    </shape>
+    <shape name="triangle 2" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="30"></point>
+        <point x="15" y="255"></point>
+        <point x="285" y="255"></point>
+      </polygon>
+      <polygon color="255" filled="true" marked="false">
+        <point x="151" y="99"></point>
+        <point x="225" y="223"></point>
+        <point x="75" y="224"></point>
+      </polygon>
+    </shape>
+    <shape name="truck" rotatable="false" editableColorIndex="0">
+      <rectangle endX="195" startY="45" marked="true" color="-1920102913" endY="187" startX="4" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="296" y="193"></point>
+        <point x="296" y="150"></point>
+        <point x="259" y="134"></point>
+        <point x="244" y="104"></point>
+        <point x="208" y="104"></point>
+        <point x="207" y="194"></point>
+      </polygon>
+      <rectangle endX="195" startY="60" marked="false" color="-1" endY="105" startX="195" filled="true"></rectangle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="238" y="112"></point>
+        <point x="252" y="141"></point>
+        <point x="219" y="141"></point>
+        <point x="218" y="112"></point>
+      </polygon>
+      <circle x="234" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <rectangle endX="214" startY="185" marked="true" color="-1920102913" endY="194" startX="181" filled="true"></rectangle>
+      <circle x="144" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <circle x="24" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <circle x="24" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+      <circle x="144" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+      <circle x="234" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+    </shape>
+    <shape name="turtle" rotatable="true" editableColorIndex="0">
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="215" y="204"></point>
+        <point x="240" y="233"></point>
+        <point x="246" y="254"></point>
+        <point x="228" y="266"></point>
+        <point x="215" y="252"></point>
+        <point x="193" y="210"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="195" y="90"></point>
+        <point x="225" y="75"></point>
+        <point x="245" y="75"></point>
+        <point x="260" y="89"></point>
+        <point x="269" y="108"></point>
+        <point x="261" y="124"></point>
+        <point x="240" y="105"></point>
+        <point x="225" y="105"></point>
+        <point x="210" y="105"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="105" y="90"></point>
+        <point x="75" y="75"></point>
+        <point x="55" y="75"></point>
+        <point x="40" y="89"></point>
+        <point x="31" y="108"></point>
+        <point x="39" y="124"></point>
+        <point x="60" y="105"></point>
+        <point x="75" y="105"></point>
+        <point x="90" y="105"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="132" y="85"></point>
+        <point x="134" y="64"></point>
+        <point x="107" y="51"></point>
+        <point x="108" y="17"></point>
+        <point x="150" y="2"></point>
+        <point x="192" y="18"></point>
+        <point x="192" y="52"></point>
+        <point x="169" y="65"></point>
+        <point x="172" y="87"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="85" y="204"></point>
+        <point x="60" y="233"></point>
+        <point x="54" y="254"></point>
+        <point x="72" y="266"></point>
+        <point x="85" y="252"></point>
+        <point x="107" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="119" y="75"></point>
+        <point x="179" y="75"></point>
+        <point x="209" y="101"></point>
+        <point x="224" y="135"></point>
+        <point x="220" y="225"></point>
+        <point x="175" y="261"></point>
+        <point x="128" y="261"></point>
+        <point x="81" y="224"></point>
+        <point x="74" y="135"></point>
+        <point x="88" y="99"></point>
+      </polygon>
+    </shape>
+    <shape name="wheel" rotatable="false" editableColorIndex="0">
+      <circle x="3" y="3" marked="true" color="-1920102913" diameter="294" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+      <line endX="150" startY="285" marked="true" color="-1920102913" endY="15" startX="150"></line>
+      <line endX="285" startY="150" marked="true" color="-1920102913" endY="150" startX="15"></line>
+      <circle x="120" y="120" marked="true" color="-1920102913" diameter="60" filled="true"></circle>
+      <line endX="79" startY="40" marked="true" color="-1920102913" endY="269" startX="216"></line>
+      <line endX="269" startY="84" marked="true" color="-1920102913" endY="221" startX="40"></line>
+      <line endX="269" startY="216" marked="true" color="-1920102913" endY="79" startX="40"></line>
+      <line endX="221" startY="40" marked="true" color="-1920102913" endY="269" startX="84"></line>
+    </shape>
+    <shape name="wolf" rotatable="false" editableColorIndex="0">
+      <polygon color="255" filled="true" marked="false">
+        <point x="253" y="133"></point>
+        <point x="245" y="131"></point>
+        <point x="245" y="133"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="2" y="194"></point>
+        <point x="13" y="197"></point>
+        <point x="30" y="191"></point>
+        <point x="38" y="193"></point>
+        <point x="38" y="205"></point>
+        <point x="20" y="226"></point>
+        <point x="20" y="257"></point>
+        <point x="27" y="265"></point>
+        <point x="38" y="266"></point>
+        <point x="40" y="260"></point>
+        <point x="31" y="253"></point>
+        <point x="31" y="230"></point>
+        <point x="60" y="206"></point>
+        <point x="68" y="198"></point>
+        <point x="75" y="209"></point>
+        <point x="66" y="228"></point>
+        <point x="65" y="243"></point>
+        <point x="82" y="261"></point>
+        <point x="84" y="268"></point>
+        <point x="100" y="267"></point>
+        <point x="103" y="261"></point>
+        <point x="77" y="239"></point>
+        <point x="79" y="231"></point>
+        <point x="100" y="207"></point>
+        <point x="98" y="196"></point>
+        <point x="119" y="201"></point>
+        <point x="143" y="202"></point>
+        <point x="160" y="195"></point>
+        <point x="166" y="210"></point>
+        <point x="172" y="213"></point>
+        <point x="173" y="238"></point>
+        <point x="167" y="251"></point>
+        <point x="160" y="248"></point>
+        <point x="154" y="265"></point>
+        <point x="169" y="264"></point>
+        <point x="178" y="247"></point>
+        <point x="186" y="240"></point>
+        <point x="198" y="260"></point>
+        <point x="200" y="271"></point>
+        <point x="217" y="271"></point>
+        <point x="219" y="262"></point>
+        <point x="207" y="258"></point>
+        <point x="195" y="230"></point>
+        <point x="192" y="198"></point>
+        <point x="210" y="184"></point>
+        <point x="227" y="164"></point>
+        <point x="242" y="144"></point>
+        <point x="259" y="145"></point>
+        <point x="284" y="151"></point>
+        <point x="277" y="141"></point>
+        <point x="293" y="140"></point>
+        <point x="299" y="134"></point>
+        <point x="297" y="127"></point>
+        <point x="273" y="119"></point>
+        <point x="270" y="105"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="-1" y="195"></point>
+        <point x="14" y="180"></point>
+        <point x="36" y="166"></point>
+        <point x="40" y="153"></point>
+        <point x="53" y="140"></point>
+        <point x="82" y="131"></point>
+        <point x="134" y="133"></point>
+        <point x="159" y="126"></point>
+        <point x="188" y="115"></point>
+        <point x="227" y="108"></point>
+        <point x="236" y="102"></point>
+        <point x="238" y="98"></point>
+        <point x="268" y="86"></point>
+        <point x="269" y="92"></point>
+        <point x="281" y="87"></point>
+        <point x="269" y="103"></point>
+        <point x="269" y="113"></point>
+      </polygon>
+    </shape>
+    <shape name="x" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="270" y="75"></point>
+        <point x="225" y="30"></point>
+        <point x="30" y="225"></point>
+        <point x="75" y="270"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="30" y="75"></point>
+        <point x="75" y="30"></point>
+        <point x="270" y="225"></point>
+        <point x="225" y="270"></point>
+      </polygon>
+    </shape>
+  </turtleShapes>
+  <linkShapes>
+    <shape name="default" curviness="0.0">
+      <lines>
+        <line x="-0.2" visible="false">
+          <dash value="0.0"></dash>
+          <dash value="1.0"></dash>
+        </line>
+        <line x="0.0" visible="true">
+          <dash value="1.0"></dash>
+          <dash value="0.0"></dash>
+        </line>
+        <line x="0.2" visible="false">
+          <dash value="0.0"></dash>
+          <dash value="1.0"></dash>
+        </line>
+      </lines>
+      <indicator>
+        <shape name="link direction" rotatable="true" editableColorIndex="0">
+          <line endX="90" startY="150" marked="true" color="-1920102913" endY="180" startX="150"></line>
+          <line endX="210" startY="150" marked="true" color="-1920102913" endY="180" startX="150"></line>
+        </shape>
+      </indicator>
+    </shape>
+  </linkShapes>
+  <previewCommands>setup repeat 75 [ go ]</previewCommands>
+</model>
